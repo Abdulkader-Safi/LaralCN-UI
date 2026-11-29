@@ -13,6 +13,9 @@
         'bottom' => 'top-full left-1/2 -translate-x-1/2 pt-2',
         'left' => 'right-full top-1/2 -translate-y-1/2 pr-2',
         'right' => 'left-full top-1/2 -translate-y-1/2 pl-2',
+        // start and end follow the document direction; left and right don't.
+        'start' => 'end-full top-1/2 -translate-y-1/2 pe-2',
+        'end' => 'start-full top-1/2 -translate-y-1/2 ps-2',
         default => 'bottom-full left-1/2 -translate-x-1/2 pb-2',
     };
 

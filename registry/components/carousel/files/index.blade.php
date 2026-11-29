@@ -23,19 +23,19 @@
     </div>
 
     <button type="button" data-ui-carousel-prev aria-label="Previous slide"
-        class="{{ $arrow }} -left-4">
+        class="{{ $arrow }} -start-4">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" class="size-4" aria-hidden="true">
+            stroke-linejoin="round" class="size-4 rtl:rotate-180" aria-hidden="true">
             <path d="m15 18-6-6 6-6" />
         </svg>
     </button>
 
     <button type="button" data-ui-carousel-next aria-label="Next slide"
-        class="{{ $arrow }} -right-4">
+        class="{{ $arrow }} -end-4">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" class="size-4" aria-hidden="true">
+            stroke-linejoin="round" class="size-4 rtl:rotate-180" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
         </svg>
     </button>
@@ -65,15 +65,22 @@
                 // width. Slides are separated by a gap, so a viewport-sized
                 // step drifts by that gap every press and scroll-snap
                 // eventually resolves the drift by skipping a slide.
-                var origin = track.getBoundingClientRect().left;
+                // Positions are measured from the track's start edge. Under
+                // dir="rtl" that is the right edge and scrollLeft runs from 0
+                // down to negative values, so both are mirrored into the same
+                // positive scale and flipped back for scrollTo.
+                var rtl = getComputedStyle(track).direction === 'rtl';
+                var box = track.getBoundingClientRect();
+                var scrolled = Math.abs(track.scrollLeft);
                 var edges = Array.prototype.map.call(track.children, function(item) {
-                    return Math.round(
-                        track.scrollLeft + item.getBoundingClientRect().left - origin);
+                    var rect = item.getBoundingClientRect();
+                    return Math.round(scrolled +
+                        (rtl ? box.right - rect.right : rect.left - box.left));
                 });
 
                 // The 1px slack absorbs sub-pixel scroll positions, which would
                 // otherwise make the current slide look like a valid target.
-                var here = Math.round(track.scrollLeft);
+                var here = Math.round(scrolled);
                 var target = back ?
                     edges.filter(function(edge) {
                         return edge < here - 1;
@@ -86,7 +93,7 @@
                 if (target === undefined) return;
 
                 track.scrollTo({
-                    left: target,
+                    left: rtl ? -target : target,
                     behavior: 'smooth'
                 });
             });

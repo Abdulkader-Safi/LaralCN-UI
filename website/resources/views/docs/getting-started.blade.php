@@ -21,10 +21,7 @@
             Require the package as a dev dependency. It ships only an Artisan
             CLI, nothing is added to your production runtime.
         </p>
-        <div
-            class="mt-3 rounded-lg border border-border bg-card p-4 font-mono text-sm text-card-foreground">
-            composer require --dev safi/laralcn-ui
-        </div>
+        <div class="mt-3"><x-code-block code="composer require --dev safi/laralcn-ui" language="bash" /></div>
     </section>
 
     {{-- Step 2 --}}
@@ -37,10 +34,7 @@
             idempotent: it injects the theme tokens into your CSS and creates
             the components directory. Safe to re-run anytime.
         </p>
-        <div
-            class="mt-3 rounded-lg border border-border bg-card p-4 font-mono text-sm text-card-foreground">
-            php artisan ui:init
-        </div>
+        <div class="mt-3"><x-code-block code="php artisan ui:init" language="bash" /></div>
     </section>
 
     {{-- Step 3 --}}
@@ -53,10 +47,7 @@
             This copies the Blade file into your app and resolves any
             dependencies (here, the tailwind-merge package).
         </p>
-        <div
-            class="mt-3 rounded-lg border border-border bg-card p-4 font-mono text-sm text-card-foreground">
-            {{ $command }}
-        </div>
+        <div class="mt-3"><x-code-block :code="$command" language="bash" /></div>
 
         @if ($hasDemo)
             <p
@@ -78,10 +69,8 @@
         <p class="mt-1 text-sm text-muted-foreground">
             The component now lives in your source tree, edit it freely.
         </p>
-        <div
-            class="mt-3 rounded-lg border border-border bg-card p-4 font-mono text-sm text-card-foreground">
-            &lt;x-ui.button&gt;Click me&lt;/x-ui.button&gt;
-        </div>
+        {{-- Split so Blade's component compiler never sees a literal tag here. --}}
+        <div class="mt-3"><x-code-block :code="'<' . 'x-ui.button>Click me</' . 'x-ui.button>'" /></div>
 
         @if ($source !== '')
             <div class="mt-6">
@@ -105,32 +94,17 @@
             Blocks are ready-made sections: navbars, footers, and a full app
             sidebar. One command copies the block and every component it uses.
         </p>
-        <div
-            class="mt-3 rounded-lg border border-border bg-card p-4 font-mono text-sm text-card-foreground">
-            php artisan ui:add-block navbar-01
-        </div>
+        <div class="mt-3"><x-code-block code="php artisan ui:add-block navbar-01" language="bash" /></div>
     </section>
 
     {{-- Next --}}
     <section class="border-t border-border pt-8">
         <h2 class="text-lg font-semibold tracking-tight">Next steps</h2>
         <div class="mt-4 flex flex-wrap gap-3 text-sm">
-            <a href="{{ route('docs.index') }}"
-                class="rounded-md border border-border px-4 py-2 hover:bg-accent hover:text-accent-foreground">
-                Browse all components
-            </a>
-            <a href="{{ route('blocks.index') }}"
-                class="rounded-md border border-border px-4 py-2 hover:bg-accent hover:text-accent-foreground">
-                Browse blocks
-            </a>
-            <a href="{{ route('docs.theming') }}"
-                class="rounded-md border border-border px-4 py-2 hover:bg-accent hover:text-accent-foreground">
-                Theming
-            </a>
-            <a href="{{ route('docs.plain-blade') }}"
-                class="rounded-md border border-border px-4 py-2 hover:bg-accent hover:text-accent-foreground">
-                Plain Blade
-            </a>
+            <x-ui.button variant="outline" href="{{ route('docs.index') }}">Browse all components</x-ui.button>
+            <x-ui.button variant="outline" href="{{ route('blocks.index') }}">Browse blocks</x-ui.button>
+            <x-ui.button variant="outline" href="{{ route('docs.theming') }}">Theming</x-ui.button>
+            <x-ui.button variant="outline" href="{{ route('docs.plain-blade') }}">Plain Blade</x-ui.button>
         </div>
     </section>
 </x-layouts.app>

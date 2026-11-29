@@ -86,8 +86,14 @@
                 var index = tabs.indexOf(tab);
                 var next;
 
-                if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-                else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+                // Under dir="rtl" the strip runs right to left, so the arrow
+                // keys swap: ArrowLeft moves to the next tab.
+                var rtl = getComputedStyle(root).direction === 'rtl';
+                var forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+                var back = rtl ? 'ArrowRight' : 'ArrowLeft';
+
+                if (event.key === forward) next = (index + 1) % tabs.length;
+                else if (event.key === back) next = (index - 1 + tabs.length) % tabs.length;
                 else if (event.key === 'Home') next = 0;
                 else if (event.key === 'End') next = tabs.length - 1;
                 else return;

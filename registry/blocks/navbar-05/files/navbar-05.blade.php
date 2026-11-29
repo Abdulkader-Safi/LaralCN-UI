@@ -124,7 +124,7 @@
         data-ui-mega data-state="closed">
         {{-- Logo --}}
         <a href="{{ $brandHref }}"
-            class="flex items-center gap-2 pl-1 font-semibold text-foreground">
+            class="flex items-center gap-2 ps-1 font-semibold text-foreground">
             {{ $logo ?? '' }}
             @empty($logo)
                 <span
@@ -215,7 +215,7 @@
                                 viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round"
-                                class="size-4" aria-hidden="true">
+                                class="size-4 rtl:rotate-180" aria-hidden="true">
                                 <path d="M5 12h14" />
                                 <path d="m12 5 7 7-7 7" />
                             </svg>
@@ -227,7 +227,7 @@
 
         {{-- Mobile menu --}}
         <div class="lg:hidden">
-            <x-ui.sheet side="right">
+            <x-ui.sheet side="end">
                 <x-slot:trigger>
                     <button type="button" aria-label="Open menu"
                         class="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">
@@ -265,7 +265,7 @@
                         </x-ui.collapsible.trigger>
 
                         <x-ui.collapsible.content
-                            class="ml-3 flex-col gap-1 border-l border-border pl-3 group-data-[state=open]/collapsible:flex">
+                            class="ms-3 flex-col gap-1 border-s border-border ps-3 group-data-[state=open]/collapsible:flex">
                             @foreach ($groups as $group)
                                 @foreach ($group['items'] ?? [] as $item)
                                     <a href="{{ $item['href'] ?? '#' }}"

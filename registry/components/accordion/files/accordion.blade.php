@@ -17,7 +17,7 @@
             <h3 class="flex">
                 <button type="button" data-ui-accordion-trigger
                     data-item="{{ $key }}" aria-expanded="false"
-                    class="group/trigger flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium outline-none transition-all hover:underline focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50">
+                    class="group/trigger flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-start text-sm font-medium outline-none transition-all hover:underline focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50">
                     <span>{{ $label }}</span>
                     <svg class="pointer-events-none size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-transform duration-200 group-aria-expanded/trigger:rotate-180"
                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"

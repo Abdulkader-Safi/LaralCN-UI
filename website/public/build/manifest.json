@@ -1,7 +1,103 @@
 {
-  "_fonts-DkuEHybc.css": {
-    "file": "assets/fonts-DkuEHybc.css",
-    "src": "_fonts-DkuEHybc.css"
+  "_fonts-DYMCkgMl.css": {
+    "file": "assets/fonts-DYMCkgMl.css",
+    "src": "_fonts-DYMCkgMl.css"
+  },
+  "_ibm-plex-sans-arabic-400-normal-BeVLg08x.woff": {
+    "file": "assets/ibm-plex-sans-arabic-400-normal-BeVLg08x.woff",
+    "src": "_ibm-plex-sans-arabic-400-normal-BeVLg08x.woff"
+  },
+  "_ibm-plex-sans-arabic-400-normal-BnfWueTs.woff": {
+    "file": "assets/ibm-plex-sans-arabic-400-normal-BnfWueTs.woff",
+    "src": "_ibm-plex-sans-arabic-400-normal-BnfWueTs.woff"
+  },
+  "_ibm-plex-sans-arabic-400-normal-Bo5KPYvw.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-400-normal-Bo5KPYvw.woff2",
+    "src": "_ibm-plex-sans-arabic-400-normal-Bo5KPYvw.woff2"
+  },
+  "_ibm-plex-sans-arabic-400-normal-BpLfq-63.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-400-normal-BpLfq-63.woff2",
+    "src": "_ibm-plex-sans-arabic-400-normal-BpLfq-63.woff2"
+  },
+  "_ibm-plex-sans-arabic-400-normal-CFZh1unN.woff": {
+    "file": "assets/ibm-plex-sans-arabic-400-normal-CFZh1unN.woff",
+    "src": "_ibm-plex-sans-arabic-400-normal-CFZh1unN.woff"
+  },
+  "_ibm-plex-sans-arabic-400-normal-CyU-ddYS.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-400-normal-CyU-ddYS.woff2",
+    "src": "_ibm-plex-sans-arabic-400-normal-CyU-ddYS.woff2"
+  },
+  "_ibm-plex-sans-arabic-400-normal-EA1o-u_Q.woff": {
+    "file": "assets/ibm-plex-sans-arabic-400-normal-EA1o-u_Q.woff",
+    "src": "_ibm-plex-sans-arabic-400-normal-EA1o-u_Q.woff"
+  },
+  "_ibm-plex-sans-arabic-400-normal-KAuemXZb.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-400-normal-KAuemXZb.woff2",
+    "src": "_ibm-plex-sans-arabic-400-normal-KAuemXZb.woff2"
+  },
+  "_ibm-plex-sans-arabic-500-normal-B_79k98k.woff": {
+    "file": "assets/ibm-plex-sans-arabic-500-normal-B_79k98k.woff",
+    "src": "_ibm-plex-sans-arabic-500-normal-B_79k98k.woff"
+  },
+  "_ibm-plex-sans-arabic-500-normal-BletK1Hp.woff": {
+    "file": "assets/ibm-plex-sans-arabic-500-normal-BletK1Hp.woff",
+    "src": "_ibm-plex-sans-arabic-500-normal-BletK1Hp.woff"
+  },
+  "_ibm-plex-sans-arabic-500-normal-C4MQITzh.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-500-normal-C4MQITzh.woff2",
+    "src": "_ibm-plex-sans-arabic-500-normal-C4MQITzh.woff2"
+  },
+  "_ibm-plex-sans-arabic-500-normal-Cd6jVIg7.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-500-normal-Cd6jVIg7.woff2",
+    "src": "_ibm-plex-sans-arabic-500-normal-Cd6jVIg7.woff2"
+  },
+  "_ibm-plex-sans-arabic-500-normal-Ck_W4G78.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-500-normal-Ck_W4G78.woff2",
+    "src": "_ibm-plex-sans-arabic-500-normal-Ck_W4G78.woff2"
+  },
+  "_ibm-plex-sans-arabic-500-normal-DPXcppbm.woff": {
+    "file": "assets/ibm-plex-sans-arabic-500-normal-DPXcppbm.woff",
+    "src": "_ibm-plex-sans-arabic-500-normal-DPXcppbm.woff"
+  },
+  "_ibm-plex-sans-arabic-500-normal-OtpNIXEE.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-500-normal-OtpNIXEE.woff2",
+    "src": "_ibm-plex-sans-arabic-500-normal-OtpNIXEE.woff2"
+  },
+  "_ibm-plex-sans-arabic-500-normal-eJxPnL1P.woff": {
+    "file": "assets/ibm-plex-sans-arabic-500-normal-eJxPnL1P.woff",
+    "src": "_ibm-plex-sans-arabic-500-normal-eJxPnL1P.woff"
+  },
+  "_ibm-plex-sans-arabic-600-normal-0pRdybE_.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-600-normal-0pRdybE_.woff2",
+    "src": "_ibm-plex-sans-arabic-600-normal-0pRdybE_.woff2"
+  },
+  "_ibm-plex-sans-arabic-600-normal-ABNWglN6.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-600-normal-ABNWglN6.woff2",
+    "src": "_ibm-plex-sans-arabic-600-normal-ABNWglN6.woff2"
+  },
+  "_ibm-plex-sans-arabic-600-normal-CFFPHiVs.woff": {
+    "file": "assets/ibm-plex-sans-arabic-600-normal-CFFPHiVs.woff",
+    "src": "_ibm-plex-sans-arabic-600-normal-CFFPHiVs.woff"
+  },
+  "_ibm-plex-sans-arabic-600-normal-DT29Q8HW.woff": {
+    "file": "assets/ibm-plex-sans-arabic-600-normal-DT29Q8HW.woff",
+    "src": "_ibm-plex-sans-arabic-600-normal-DT29Q8HW.woff"
+  },
+  "_ibm-plex-sans-arabic-600-normal-DjDAeNQD.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-600-normal-DjDAeNQD.woff2",
+    "src": "_ibm-plex-sans-arabic-600-normal-DjDAeNQD.woff2"
+  },
+  "_ibm-plex-sans-arabic-600-normal-Dk5eISD_.woff": {
+    "file": "assets/ibm-plex-sans-arabic-600-normal-Dk5eISD_.woff",
+    "src": "_ibm-plex-sans-arabic-600-normal-Dk5eISD_.woff"
+  },
+  "_ibm-plex-sans-arabic-600-normal-KrqB56Mw.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-600-normal-KrqB56Mw.woff2",
+    "src": "_ibm-plex-sans-arabic-600-normal-KrqB56Mw.woff2"
+  },
+  "_ibm-plex-sans-arabic-600-normal-MJZ0liF5.woff": {
+    "file": "assets/ibm-plex-sans-arabic-600-normal-MJZ0liF5.woff",
+    "src": "_ibm-plex-sans-arabic-600-normal-MJZ0liF5.woff"
   },
   "_instrument-sans-400-normal-D1W7dsQl.woff": {
     "file": "assets/instrument-sans-400-normal-D1W7dsQl.woff",
@@ -52,7 +148,7 @@
     "src": "_instrument-sans-600-normal-DMks36a2.woff"
   },
   "resources/css/app.css": {
-    "file": "assets/app-or7iRU-r.css",
+    "file": "assets/app-d8ZaxCqC.css",
     "name": "app",
     "names": [
       "app.css"
@@ -61,7 +157,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-CsoseROO.js",
+    "file": "assets/app-DdD0To7C.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

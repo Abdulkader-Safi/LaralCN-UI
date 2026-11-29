@@ -176,3 +176,46 @@ it("renders every registered block end-to-end", function (string $name) {
         glob(dirname(__DIR__) . "/registry/blocks/*/component.json"),
     ),
 );
+
+it("positions start and end sides logically and keeps left and right physical", function (
+    string $markup,
+    array $present,
+    array $absent,
+) {
+    // Rendering an overlay with a named trigger slot outside a full view render
+    // leaves an output buffer open (the reason the smoke test above skips
+    // overlays). Close whatever it left so the class assertions still run.
+    $level = ob_get_level();
+    $html = Blade::render($markup);
+    while (ob_get_level() > $level) {
+        ob_end_clean();
+    }
+
+    foreach ($present as $class) {
+        expect($html)->toContain($class);
+    }
+    foreach ($absent as $class) {
+        expect($html)->not->toContain($class);
+    }
+})->with([
+    "sheet defaults to end" => [
+        '<x-ui.sheet><x-slot:trigger><button>Open</button></x-slot:trigger>Body</x-ui.sheet>',
+        ["end-0", "border-s", "rtl:-translate-x-full"],
+        ["right-0"],
+    ],
+    "sheet left stays physical" => [
+        '<x-ui.sheet side="left"><x-slot:trigger><button>Open</button></x-slot:trigger>Body</x-ui.sheet>',
+        ["left-0", "border-r"],
+        ["rtl:translate-x-full"],
+    ],
+    "sidebar defaults to start" => [
+        '<x-ui.sidebar.provider><x-ui.sidebar>Nav</x-ui.sidebar></x-ui.sidebar.provider>',
+        ["start-0", "border-e", 'data-side="start"'],
+        ["left-0"],
+    ],
+    "tooltip end" => [
+        '<x-ui.tooltip text="Hi" side="end"><button>x</button></x-ui.tooltip>',
+        ["start-full", "ms-2"],
+        ["left-full"],
+    ],
+]);

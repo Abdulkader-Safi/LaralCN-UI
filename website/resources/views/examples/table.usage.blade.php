@@ -1,6 +1,6 @@
 <x-ui.table>
     <thead>
-        <tr class="border-b text-left">
+        <tr class="border-b text-start">
             <th class="h-10 px-2 font-medium text-muted-foreground">Invoice</th>
             <th class="h-10 px-2 font-medium text-muted-foreground">Status</th>
         </tr>

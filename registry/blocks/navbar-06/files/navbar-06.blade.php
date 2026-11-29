@@ -48,7 +48,7 @@
 <div {{ $attributes->merge(['class' => 'sticky top-0 z-40']) }}>
     <div class="mx-auto max-w-5xl px-4 pt-4 sm:px-6">
         <header
-            class="flex h-14 items-center justify-between gap-4 rounded-full border border-border bg-background/80 px-3 pl-5 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/70">
+            class="flex h-14 items-center justify-between gap-4 rounded-full border border-border bg-background/80 px-3 ps-5 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/70">
             {{-- Logo --}}
             <a href="{{ $brandHref }}"
                 class="flex items-center gap-2 font-semibold text-foreground">
@@ -157,7 +157,7 @@
                                 </x-ui.collapsible.trigger>
 
                                 <x-ui.collapsible.content
-                                    class="ml-3 flex-col gap-1 border-l border-border pl-3 group-data-[state=open]/collapsible:flex">
+                                    class="ms-3 flex-col gap-1 border-s border-border ps-3 group-data-[state=open]/collapsible:flex">
                                     @foreach ($menuLinks as $item)
                                         @php($entry = $link($item))
                                         <a href="{{ $entry['href'] }}"

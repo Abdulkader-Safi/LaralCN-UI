@@ -4,9 +4,9 @@
 
 @php
     $alignment = match ($align) {
-        'end' => 'right-0 origin-top-right',
+        'end' => 'end-0 origin-top-right rtl:origin-top-left',
         'center' => 'left-1/2 -translate-x-1/2 origin-top',
-        default => 'left-0 origin-top-left',
+        default => 'start-0 origin-top-left rtl:origin-top-right',
     };
 
     $menuClasses = \TailwindMerge\Laravel\Facades\TailwindMerge::merge(
@@ -19,7 +19,7 @@
 {{-- `group/dropdown` plus data-state lets whatever you put in the trigger slot
      react to the open state in pure CSS, e.g.
      group-data-[state=open]/dropdown:rotate-180. --}}
-<div class="group/dropdown relative inline-block text-left" data-ui-dropdown
+<div class="group/dropdown relative inline-block text-start" data-ui-dropdown
     data-state="closed">
     <div data-ui-dropdown-trigger aria-expanded="false" aria-haspopup="menu">
         {{ $trigger }}

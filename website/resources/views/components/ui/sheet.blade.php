@@ -1,5 +1,5 @@
 @props([
-    'side' => 'right',
+    'side' => 'end',
     'title' => null,
     'description' => null,
 ])
@@ -11,20 +11,27 @@
     // covers the viewport instead of being trapped by that ancestor.
     $id = 'ui-sheet-' . bin2hex(random_bytes(4));
 
-    // shadcn SheetContent per-side positioning, size and border.
+    // shadcn SheetContent per-side positioning, size and border. start and
+    // end follow the document direction (dir="rtl" puts start on the right);
+    // left and right stay physical whatever the direction.
     $sideClasses = match ($side) {
         'top' => 'inset-x-0 top-0 h-auto border-b',
         'bottom' => 'inset-x-0 bottom-0 h-auto border-t',
         'left' => 'inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm',
-        default => 'inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm',
+        'right' => 'inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm',
+        'start' => 'inset-y-0 start-0 h-full w-3/4 border-e sm:max-w-sm',
+        default => 'inset-y-0 end-0 h-full w-3/4 border-s sm:max-w-sm',
     };
 
-    // Where the panel sits while closed; it slides to 0 when open.
+    // Where the panel sits while closed; it slides to 0 when open. Transforms
+    // have no logical form, so start and end flip the slide under rtl:.
     $offscreen = match ($side) {
         'top' => '-translate-y-full group-data-[state=open]/sheet:translate-y-0',
         'bottom' => 'translate-y-full group-data-[state=open]/sheet:translate-y-0',
         'left' => '-translate-x-full group-data-[state=open]/sheet:translate-x-0',
-        default => 'translate-x-full group-data-[state=open]/sheet:translate-x-0',
+        'right' => 'translate-x-full group-data-[state=open]/sheet:translate-x-0',
+        'start' => '-translate-x-full rtl:translate-x-full group-data-[state=open]/sheet:translate-x-0',
+        default => 'translate-x-full rtl:-translate-x-full group-data-[state=open]/sheet:translate-x-0',
     };
 
     // Not bg-black/50. Tailwind v4 compiles that to oklab(0 0 0 / 0.5), and
@@ -79,7 +86,7 @@
         @endisset
 
         <button type="button" data-ui-sheet-close
-            class="absolute right-4 top-4 rounded-xs opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
+            class="absolute end-4 top-4 rounded-xs opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
             aria-label="Close">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -107,7 +114,14 @@
                 // The top layer does not rescue a display:none ancestor, and a
                 // sheet is usually triggered from inside one (a `lg:hidden`
                 // mobile wrapper), so move it to the body first.
-                if (sheet.parentElement !== document.body) document.body.appendChild(sheet);
+                if (sheet.parentElement !== document.body) {
+                    // Keep the direction and language it had in place, so a
+                    // dir="rtl" section still opens a right-to-left sheet.
+                    if (!sheet.dir) sheet.dir = getComputedStyle(sheet.parentElement).direction;
+                    var lang = sheet.parentElement.closest('[lang]');
+                    if (!sheet.lang && lang) sheet.lang = lang.lang;
+                    document.body.appendChild(sheet);
+                }
 
                 sheet.showModal();
                 document.documentElement.style.overflow = 'hidden';

@@ -9,7 +9,7 @@
     </div>
     <a href="{{ route('blocks.preview', 'sidebar-01') }}" target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
-        Open the sidebar-01 block full screen &rarr;
+        class="inline-flex gap-1 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
+        Open the sidebar-01 block full screen <span class="inline-block rtl:-scale-x-100" aria-hidden="true">&rarr;</span>
     </a>
 </div>

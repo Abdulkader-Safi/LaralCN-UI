@@ -1,11 +1,32 @@
 @props([
-    'side' => 'left',
+    'side' => 'start',
     'collapsible' => 'icon',
 ])
 
 @php
     $isIcon = $collapsible === 'icon';
-    $offscreen = $side === 'right' ? 'translate-x-full' : '-translate-x-full';
+    // start and end follow the document direction (dir="rtl" puts start on
+    // the right); left and right stay physical whatever the direction.
+    $position = match ($side) {
+        'left' => 'left-0',
+        'right' => 'right-0',
+        'end' => 'end-0',
+        default => 'start-0',
+    };
+    $border = match ($side) {
+        'left' => 'border-r',
+        'right' => 'border-l',
+        'end' => 'border-s',
+        default => 'border-e',
+    };
+
+    // Transforms have no logical form, so start and end flip under rtl:.
+    $offscreen = match ($side) {
+        'left' => '-translate-x-full',
+        'right' => 'translate-x-full',
+        'end' => 'translate-x-full rtl:-translate-x-full',
+        default => '-translate-x-full rtl:translate-x-full',
+    };
 
     // Layout gap the sidebar reserves: full → icon width → 0 (offcanvas).
     $gapWidth = $isIcon
@@ -18,8 +39,10 @@
     // text, so a class assembled by interpolation never gets compiled.
     $panelWidth = match (true) {
         $isIcon => 'w-(--sidebar-width) group-data-[state=collapsed]:w-(--sidebar-width-icon)',
+        $side === 'left' => 'w-(--sidebar-width) group-data-[state=collapsed]:-translate-x-full',
         $side === 'right' => 'w-(--sidebar-width) group-data-[state=collapsed]:translate-x-full',
-        default => 'w-(--sidebar-width) group-data-[state=collapsed]:-translate-x-full',
+        $side === 'end' => 'w-(--sidebar-width) group-data-[state=collapsed]:translate-x-full rtl:group-data-[state=collapsed]:-translate-x-full',
+        default => 'w-(--sidebar-width) group-data-[state=collapsed]:-translate-x-full rtl:group-data-[state=collapsed]:translate-x-full',
     };
 @endphp
 
@@ -33,10 +56,10 @@
         class="relative bg-transparent transition-[width] duration-200 ease-linear {{ $gapWidth }}">
     </div>
     {{-- fixed panel --}}
-    <div class="fixed inset-y-0 z-10 hidden h-svh transition-[left,right,width,transform] duration-200 ease-linear md:flex {{ $side === 'right' ? 'right-0' : 'left-0' }} {{ $panelWidth }}"
+    <div class="fixed inset-y-0 z-10 hidden h-svh transition-[left,right,width,transform] duration-200 ease-linear md:flex {{ $position }} {{ $panelWidth }}"
         data-sidebar="sidebar">
         <div
-            class="flex h-full w-full flex-col bg-sidebar {{ $side === 'right' ? 'border-l' : 'border-r' }} border-sidebar-border">
+            class="flex h-full w-full flex-col bg-sidebar {{ $border }} border-sidebar-border">
             {{ $slot }}
         </div>
     </div>
@@ -53,7 +76,7 @@
     <div class="absolute inset-0 bg-[rgb(0_0_0/0.5)] opacity-0 transition-opacity duration-300 group-data-[state=open]/mobile:opacity-100"
         data-ui-sidebar-mobile-close></div>
 
-    <div class="absolute inset-y-0 flex h-svh w-(--sidebar-width-mobile) flex-col bg-sidebar text-sidebar-foreground transition-transform duration-300 ease-in-out {{ $side === 'right' ? 'right-0' : 'left-0' }} {{ $offscreen }} group-data-[state=open]/mobile:translate-x-0"
+    <div class="absolute inset-y-0 flex h-svh w-(--sidebar-width-mobile) flex-col bg-sidebar text-sidebar-foreground transition-transform duration-300 ease-in-out {{ $position }} {{ $offscreen }} group-data-[state=open]/mobile:translate-x-0"
         data-sidebar="sidebar" data-mobile="true">
         <div class="flex h-full w-full flex-col">
             {{ $slot }}

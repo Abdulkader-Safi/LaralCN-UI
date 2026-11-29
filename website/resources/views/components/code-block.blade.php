@@ -34,7 +34,7 @@
     }
 @endphp
 
-<div class="relative">
+<div class="relative" dir="ltr">
     <button type="button" data-copy="{{ $code }}"
         class="group absolute right-3 top-3 z-10 rounded-md border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground">
         <span class="group-data-[copied]:hidden">Copy</span>

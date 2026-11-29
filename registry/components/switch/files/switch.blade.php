@@ -18,5 +18,5 @@
         @if ($name) name="{{ $name }}" @endif value="{{ $value }}"
         @checked($checked) />
     <span
-        class="pointer-events-none block size-4 rounded-full bg-background ring-0 transition-transform peer-checked:translate-x-[calc(100%-2px)]"></span>
+        class="pointer-events-none block size-4 rounded-full bg-background ring-0 transition-transform peer-checked:translate-x-[calc(100%-2px)] rtl:peer-checked:-translate-x-[calc(100%-2px)]"></span>
 </label>
