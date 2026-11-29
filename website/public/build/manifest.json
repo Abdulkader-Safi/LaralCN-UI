@@ -1,4 +1,8 @@
 {
+  "_css-unPOnOBz.js": {
+    "file": "assets/css-unPOnOBz.js",
+    "name": "css"
+  },
   "_fonts-DYMCkgMl.css": {
     "file": "assets/fonts-DYMCkgMl.css",
     "src": "_fonts-DYMCkgMl.css"
@@ -147,8 +151,64 @@
     "file": "assets/instrument-sans-600-normal-DMks36a2.woff",
     "src": "_instrument-sans-600-normal-DMks36a2.woff"
   },
+  "_javascript-BZacIyXe.js": {
+    "file": "assets/javascript-BZacIyXe.js",
+    "name": "javascript"
+  },
+  "node_modules/shiki/dist/core.mjs": {
+    "file": "assets/core-BeHFTa_1.js",
+    "name": "core",
+    "src": "node_modules/shiki/dist/core.mjs",
+    "isDynamicEntry": true
+  },
+  "node_modules/shiki/dist/engine-javascript.mjs": {
+    "file": "assets/engine-javascript-B6e60WPz.js",
+    "name": "engine-javascript",
+    "src": "node_modules/shiki/dist/engine-javascript.mjs",
+    "isDynamicEntry": true
+  },
+  "node_modules/shiki/dist/langs/blade.mjs": {
+    "file": "assets/blade-Cq2VbUm8.js",
+    "name": "blade",
+    "src": "node_modules/shiki/dist/langs/blade.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "_css-unPOnOBz.js",
+      "_javascript-BZacIyXe.js"
+    ]
+  },
+  "node_modules/shiki/dist/langs/css.mjs": {
+    "file": "assets/css-CVDE-uwz.js",
+    "name": "css",
+    "src": "node_modules/shiki/dist/langs/css.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "_css-unPOnOBz.js"
+    ]
+  },
+  "node_modules/shiki/dist/langs/javascript.mjs": {
+    "file": "assets/javascript-COtWgZdL.js",
+    "name": "javascript",
+    "src": "node_modules/shiki/dist/langs/javascript.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "_javascript-BZacIyXe.js"
+    ]
+  },
+  "node_modules/shiki/dist/langs/shellscript.mjs": {
+    "file": "assets/shellscript-VzF8v8nH.js",
+    "name": "shellscript",
+    "src": "node_modules/shiki/dist/langs/shellscript.mjs",
+    "isDynamicEntry": true
+  },
+  "node_modules/shiki/dist/themes/github-dark.mjs": {
+    "file": "assets/github-dark-_jsmRM2R.js",
+    "name": "github-dark",
+    "src": "node_modules/shiki/dist/themes/github-dark.mjs",
+    "isDynamicEntry": true
+  },
   "resources/css/app.css": {
-    "file": "assets/app-d8ZaxCqC.css",
+    "file": "assets/app-BavBssys.css",
     "name": "app",
     "names": [
       "app.css"
@@ -157,9 +217,18 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-DdD0To7C.js",
+    "file": "assets/app-CIkHgG0X.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/shiki/dist/core.mjs",
+      "node_modules/shiki/dist/engine-javascript.mjs",
+      "node_modules/shiki/dist/themes/github-dark.mjs",
+      "node_modules/shiki/dist/langs/blade.mjs",
+      "node_modules/shiki/dist/langs/shellscript.mjs",
+      "node_modules/shiki/dist/langs/css.mjs",
+      "node_modules/shiki/dist/langs/javascript.mjs"
+    ]
   }
 }

@@ -8,17 +8,17 @@
     {{-- Header --}}
     <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-            <p class="text-sm text-muted-foreground">{{ $entry['category'] }}</p>
+            <p class="text-sm text-muted-foreground">{{ __($entry['category']) }}</p>
             <h1 class="mt-1 text-3xl font-bold tracking-tight">
                 {{ $entry['name'] }}
             </h1>
             <p class="mt-2 max-w-2xl text-muted-foreground">
-                {{ $entry['description'] }}
+                {{ __($entry['description']) }}
             </p>
         </div>
         <a href="{{ $previewUrl }}" target="_blank" rel="noopener noreferrer"
             class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-border px-4 text-sm font-medium hover:bg-accent hover:text-accent-foreground">
-            Open full screen <span class="inline-block rtl:-scale-x-100" aria-hidden="true">&rarr;</span>
+            {{ __('Open full screen') }} <span class="inline-block rtl:-scale-x-100" aria-hidden="true">&rarr;</span>
         </a>
     </div>
 
@@ -27,11 +27,11 @@
         <div role="tablist" class="mb-3 flex items-center gap-1 border-b border-border text-sm">
             <button type="button" role="tab" id="tab-preview" aria-controls="panel-preview" data-site-tab="preview" aria-selected="true"
                 class="-mb-px border-b-2 px-3 py-2 font-medium transition-colors border-transparent text-muted-foreground hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground">
-                Preview
+                {{ __('Preview') }}
             </button>
             <button type="button" role="tab" id="tab-code" aria-controls="panel-code" data-site-tab="code" aria-selected="false"
                 class="-mb-px border-b-2 px-3 py-2 font-medium transition-colors border-transparent text-muted-foreground hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground">
-                Code
+                {{ __('Code') }}
             </button>
         </div>
 
@@ -52,27 +52,24 @@
 
     {{-- Installation --}}
     <section class="mb-10" data-site-tabs>
-        <h2 class="mb-3 text-xl font-semibold tracking-tight">Installation</h2>
+        <h2 class="mb-3 text-xl font-semibold tracking-tight">{{ __('Installation') }}</h2>
 
         <div
             role="tablist" class="mb-3 flex items-center gap-1 border-b border-border text-sm">
             <button type="button" role="tab" id="tab-command" aria-controls="panel-command" data-site-tab="command" aria-selected="true"
                 class="-mb-px border-b-2 px-3 py-2 font-medium transition-colors border-transparent text-muted-foreground hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground">
-                Command
+                {{ __('Command') }}
             </button>
             <button type="button" role="tab" id="tab-manual" aria-controls="panel-manual" data-site-tab="manual" aria-selected="false"
                 class="-mb-px border-b-2 px-3 py-2 font-medium transition-colors border-transparent text-muted-foreground hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground">
-                Manual
+                {{ __('Manual') }}
             </button>
         </div>
 
         <div role="tabpanel" id="panel-command" aria-labelledby="tab-command" data-site-panel="command">
             <x-code-block :code="$command" language="bash" />
             <p class="mt-3 text-sm text-muted-foreground">
-                A single command installs the block's Blade file
-                <strong>and every component it depends on</strong>. Render it in
-                your
-                own layout as
+                {!! __("A single command installs the block's Blade file <strong>and every component it depends on</strong>. Render it in your own layout as") !!}
                 <code
                     class="text-foreground">&lt;x-ui.blocks.{{ $entry['name'] }}
                     /&gt;</code>.
@@ -80,8 +77,7 @@
 
             @if (!empty($componentDeps))
                 <div class="mt-4">
-                    <p class="mb-2 text-sm font-medium">Components it includes
-                    </p>
+                    <p class="mb-2 text-sm font-medium">{{ __('Components it includes') }}</p>
                     <div class="flex flex-wrap gap-2">
                         @foreach ($componentDeps as $dep)
                             <a href="{{ route('docs.show', $dep) }}"
@@ -98,14 +94,14 @@
             <div>
                 <p class="mb-2 text-sm font-medium">
                     <span class="text-muted-foreground">1.</span>
-                    Install component dependencies
+                    {{ __('Install component dependencies') }}
                 </p>
                 @if (!empty($componentDeps))
                     <x-code-block :code="'php artisan ui:add ' .
                         implode(' ', $componentDeps)" language="bash" />
                 @else
                     <p class="text-sm text-muted-foreground">
-                        This block has no component dependencies.
+                        {{ __('This block has no component dependencies.') }}
                     </p>
                 @endif
             </div>
@@ -114,7 +110,7 @@
                 <div>
                     <p class="mb-2 text-sm font-medium">
                         <span class="text-muted-foreground">2.</span>
-                        External packages
+                        {{ __('External packages') }}
                     </p>
                     <ul class="space-y-1 text-sm text-muted-foreground">
                         @foreach ($composerDeps as $dep)
@@ -137,7 +133,7 @@
                 <p class="text-sm font-medium">
                     <span
                         class="text-muted-foreground">{{ $composerDeps || $jsDeps ? '3' : '2' }}.</span>
-                    Copy the block source into
+                    {{ __('Copy the block source into') }}
                     <code
                         class="text-foreground">resources/views/components/ui/</code>
                 </p>
@@ -157,7 +153,7 @@
     {{-- Usage + props, read straight out of the block source --}}
     @if ($usageSource !== null)
         <section class="mb-10">
-            <h2 class="mb-3 text-xl font-semibold tracking-tight">Usage</h2>
+            <h2 class="mb-3 text-xl font-semibold tracking-tight">{{ __('Usage') }}</h2>
             @if ($usageNotes !== null)
                 <p
                     class="mb-3 whitespace-pre-line text-sm text-muted-foreground">
@@ -169,10 +165,9 @@
 
     @if ($propsSource !== null)
         <section class="mb-10">
-            <h2 class="mb-3 text-xl font-semibold tracking-tight">Props</h2>
+            <h2 class="mb-3 text-xl font-semibold tracking-tight">{{ __('Props') }}</h2>
             <p class="mb-3 text-sm text-muted-foreground">
-                Every prop with its default. Pass any of them as attributes,
-                using <code class="text-foreground">:</code> to bind a PHP value.
+                {!! __('Every prop with its default. Pass any of them as attributes, using <code class="text-foreground">:</code> to bind a PHP value.') !!}
             </p>
             <x-code-block :code="$propsSource" />
         </section>
