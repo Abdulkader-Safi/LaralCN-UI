@@ -37,4 +37,10 @@ echo "==> fix ownership for php-fpm (www-data)"
 # the next `git pull` fail with "unable to unlink old public/build/manifest.json".
 sudo chown -R www-data:www-data storage bootstrap/cache
 
+echo "==> reload php-fpm (drop OPcache)"
+# With opcache.validate_timestamps off, php-fpm keeps serving the old compiled
+# PHP after a pull: the route cache and compiled views keep their filenames, so
+# new routes, middleware and layouts never load. A graceful reload clears it.
+sudo systemctl reload php8.4-fpm
+
 echo "==> done — reload https://laralcn-ui.abdulkadersafi.com"

@@ -67,7 +67,7 @@ bash deploy.sh
 ```
 
 `deploy.sh` does: `git pull` → `php8.4 composer install --no-dev` →
-`optimize:clear` + re-cache config/routes/views → re-chown to www-data.
+`optimize:clear` + re-cache config/routes/views → re-chown to www-data → reload php8.4-fpm (OPcache).
 
 ## Why there is no database on the server
 
