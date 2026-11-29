@@ -3443,11 +3443,11 @@
         },
         {
             "name": "safi/laralcn-ui",
-            "version": "0.5.1",
+            "version": "0.5.2",
             "dist": {
                 "type": "path",
                 "url": "../packages/blade-ui",
-                "reference": "793907f895978346e33d65d38c011acb917facbd"
+                "reference": "53ec477b6b03a720be1c6126889c89e1d06ee699"
             },
             "require": {
                 "illuminate/console": "^11.0 || ^12.0 || ^13.0",
