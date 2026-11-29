@@ -1,10 +1,8 @@
-<x-layouts.app :all="$all" :blocks="$blocks" title="Blocks" :md-url="route('blocks.index.md')">
+<x-layouts.app :all="$all" :blocks="$blocks" :title="__('Blocks')" :md-url="route('blocks.index.md')">
     <section class="mb-12">
-        <h1 class="text-4xl font-bold tracking-tight">Blocks</h1>
+        <h1 class="text-4xl font-bold tracking-tight">{{ __('Blocks') }}</h1>
         <p class="mt-3 max-w-2xl text-muted-foreground">
-            Ready-made, multi-component layouts you copy and own. Each block is
-            built entirely from LaralCN-UI components. Install a block and every
-            component it depends on with a single command:
+            {{ __('Ready-made, multi-component layouts you copy and own. Each block is built entirely from LaralCN-UI components. Install a block and every component it depends on with a single command:') }}
         </p>
 
         <div
@@ -13,13 +11,13 @@
         </div>
 
         <p class="mt-3 text-sm text-muted-foreground">
-            {{ $total }} {{ Str::plural('block', $total) }} available.
+            {{ trans_choice(':count block available.|:count blocks available.', $total) }}
         </p>
     </section>
 
     @foreach ($blocks as $category => $items)
         <section class="mb-10">
-            <h2 class="mb-4 text-lg font-semibold">{{ $category }}</h2>
+            <h2 class="mb-4 text-lg font-semibold">{{ __($category) }}</h2>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($items as $item)
                     <a href="{{ route('blocks.show', $item['name']) }}"
@@ -37,7 +35,7 @@
                                 class="font-medium">{{ $item['name'] }}</span>
                             <p
                                 class="mt-1 line-clamp-2 text-sm text-muted-foreground">
-                                {{ $item['description'] }}
+                                {{ __($item['description']) }}
                             </p>
                         </div>
                     </a>

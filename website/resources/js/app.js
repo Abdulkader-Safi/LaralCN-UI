@@ -133,3 +133,35 @@ document.addEventListener('DOMContentLoaded', () => {
     fitPreviews();
 });
 window.addEventListener('resize', fitPreviews);
+
+// Code blocks the server could not highlight (Shiki needs Node, which PHP-FPM
+// on the VPS does not have) arrive as plain <pre data-highlight="lang">.
+// Highlight them here with the same theme, loading Shiki only when needed.
+const plainBlocks = document.querySelectorAll('pre[data-highlight]');
+
+if (plainBlocks.length) {
+    const langs = { blade: 'blade', bash: 'shellscript', css: 'css', js: 'javascript' };
+
+    Promise.all([
+        import('shiki/core'),
+        import('shiki/engine/javascript'),
+    ]).then(async ([{ createHighlighterCore }, { createJavaScriptRegexEngine }]) => {
+        const highlighter = await createHighlighterCore({
+            themes: [import('shiki/themes/github-dark.mjs')],
+            langs: [
+                import('shiki/langs/blade.mjs'),
+                import('shiki/langs/shellscript.mjs'),
+                import('shiki/langs/css.mjs'),
+                import('shiki/langs/javascript.mjs'),
+            ],
+            engine: createJavaScriptRegexEngine({ forgiving: true }),
+        });
+
+        plainBlocks.forEach((pre) => {
+            const lang = langs[pre.dataset.highlight] ?? 'blade';
+            const template = document.createElement('template');
+            template.innerHTML = highlighter.codeToHtml(pre.textContent, { lang, theme: 'github-dark' });
+            pre.replaceWith(template.content);
+        });
+    });
+}

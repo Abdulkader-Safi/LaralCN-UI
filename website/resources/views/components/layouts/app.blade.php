@@ -2,6 +2,7 @@
 @php
     $locales = config('docs.locales');
     $locale = app()->getLocale();
+    $tagline = __('A shadcn-style copy-and-own Blade component system for Laravel.');
 @endphp
 <html lang="{{ $locale }}" dir="{{ $locales[$locale]['dir'] ?? 'ltr' }}">
 
@@ -9,14 +10,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'LaralCN-UI' }}, LaralCN-UI</title>
-    <meta name="description"
-        content="A shadcn-style copy-and-own Blade component system for Laravel.">
+    <meta name="description" content="{{ $tagline }}">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="LaralCN-UI">
     <meta property="og:title" content="{{ $title ?? 'LaralCN-UI' }}, LaralCN-UI">
-    <meta property="og:description"
-        content="A shadcn-style copy-and-own Blade component system for Laravel.">
+    <meta property="og:description" content="{{ $tagline }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="{{ url('og-image.png') }}">
     <meta property="og:image:width" content="1200">
@@ -25,8 +24,7 @@
         content="Plate I: the 35 LaralCN-UI components drawn as specimens.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $title ?? 'LaralCN-UI' }}, LaralCN-UI">
-    <meta name="twitter:description"
-        content="A shadcn-style copy-and-own Blade component system for Laravel.">
+    <meta name="twitter:description" content="{{ $tagline }}">
     <meta name="twitter:image" content="{{ url('og-image.png') }}">
 
     @include('partials.prefs')
@@ -37,33 +35,32 @@
 
 <body class="bg-background text-foreground antialiased">
     <a href="#content"
-        class="sr-only z-50 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-4">Skip
-        to content</a>
+        class="sr-only z-50 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-4">{{ __('Skip to content') }}</a>
     @php
         $navLinks = [
             [
                 'route' => 'docs.getting-started',
-                'label' => 'Getting started',
+                'label' => __('Getting started'),
                 'match' => 'docs.getting-started',
             ],
             [
                 'route' => 'docs.index',
-                'label' => 'Components',
+                'label' => __('Components'),
                 'match' => 'docs.index',
             ],
             [
                 'route' => 'blocks.index',
-                'label' => 'Blocks',
+                'label' => __('Blocks'),
                 'match' => 'blocks.*',
             ],
             [
                 'route' => 'docs.theming',
-                'label' => 'Theming',
+                'label' => __('Theming'),
                 'match' => 'docs.theming',
             ],
             [
                 'route' => 'docs.plain-blade',
-                'label' => 'Plain Blade',
+                'label' => __('Plain Blade'),
                 'match' => 'docs.plain-blade',
             ],
 
@@ -97,7 +94,7 @@
                                     class="truncate font-semibold">LaralCN-UI</span>
                                 <span
                                     class="truncate text-xs text-muted-foreground">
-                                    copy-and-own
+                                    {{ __('copy-and-own') }}
                                 </span>
                             </div>
                         </x-ui.sidebar.menu-button>
@@ -108,7 +105,7 @@
             <x-ui.sidebar.content>
                 {{-- Guides --}}
                 <x-ui.sidebar.group>
-                    <x-ui.sidebar.group-label>Guides</x-ui.sidebar.group-label>
+                    <x-ui.sidebar.group-label>{{ __('Guides') }}</x-ui.sidebar.group-label>
                     <x-ui.sidebar.menu>
                         @foreach ($navLinks as $link)
                             <x-ui.sidebar.menu-item>
@@ -126,7 +123,7 @@
                 {{-- Components by category --}}
                 @foreach ($all ?? [] as $category => $items)
                     <x-ui.sidebar.group>
-                        <x-ui.sidebar.group-label>{{ $category }}</x-ui.sidebar.group-label>
+                        <x-ui.sidebar.group-label>{{ __($category) }}</x-ui.sidebar.group-label>
                         <x-ui.sidebar.menu>
                             @foreach ($items as $item)
                                 <x-ui.sidebar.menu-item>
@@ -158,7 +155,7 @@
                     $default = array_key_first($locales);
                 @endphp
                 <div class="flex items-center gap-2 px-2 pb-1">
-                    <nav aria-label="Language"
+                    <nav aria-label="{{ __('Language') }}"
                         class="flex items-center rounded-md shadow-xs">
                         @foreach ($locales as $code => $meta)
                             <a href="{{ request()->getSchemeAndHttpHost() . ($code === $default ? $page : '/' . $code . rtrim($page, '/')) }}"
@@ -173,7 +170,7 @@
                     </nav>
 
                     <x-ui.button variant="outline" size="icon" data-theme-toggle
-                        title="Toggle theme" aria-label="Toggle theme"
+                        title="{{ __('Toggle theme') }}" aria-label="{{ __('Toggle theme') }}"
                         class="size-8 shrink-0 text-muted-foreground">
                         {{-- reicon outline moon and sun --}}
                         <svg class="size-4 dark:hidden" viewBox="0 0 24 24"
@@ -223,7 +220,7 @@
                         </x-ui.breadcrumb.item>
                         <x-ui.breadcrumb.separator class="hidden md:block" />
                         <x-ui.breadcrumb.item>
-                            <x-ui.breadcrumb.page>{{ $title ?? 'Docs' }}</x-ui.breadcrumb.page>
+                            <x-ui.breadcrumb.page>{{ $title ?? __('Docs') }}</x-ui.breadcrumb.page>
                         </x-ui.breadcrumb.item>
                     </x-ui.breadcrumb.list>
                 </x-ui.breadcrumb>
@@ -242,14 +239,13 @@
                                 <path
                                     d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
                             </svg>
-                            <span class="group-data-[copied]:hidden">Copy
-                                page</span>
+                            <span class="group-data-[copied]:hidden">{{ __('Copy page') }}</span>
                             <span
-                                class="hidden group-data-[copied]:inline">Copied!</span>
+                                class="hidden group-data-[copied]:inline">{{ __('Copied!') }}</span>
                         </x-ui.button>
                         <x-ui.button variant="outline" size="sm"
                             :href="$mdUrl" target="_blank"
-                            rel="noopener noreferrer" title="View as Markdown">
+                            rel="noopener noreferrer" title="{{ __('View as Markdown') }}">
                             .md
                         </x-ui.button>
                     @endisset
@@ -267,24 +263,23 @@
             <footer class="border-t border-border">
                 <div
                     class="mx-auto max-w-5xl px-6 py-8 text-center text-sm text-muted-foreground">
-                    Created with love and coffee by
+                    {{ __('Created with love and coffee by') }}
                     <a href="https://abdulkadersafi.com" target="_blank"
                         rel="noopener noreferrer"
                         class="font-medium text-foreground underline underline-offset-4 hover:text-foreground/80">
-                        Abdulkader Safi
+                        {{ __('Abdulkader Safi') }}
                     </a>
                     <p class="mt-2">
-                        Need a Laravel site built with these components?
+                        {{ __('Need a Laravel site built with these components?') }}
                         <a href="https://cal.com/abdulkader-safi/book-a-call"
                             target="_blank" rel="noopener noreferrer"
-                            class="font-medium text-foreground underline underline-offset-4 hover:text-foreground/80">Book
-                            a call</a>.
+                            class="font-medium text-foreground underline underline-offset-4 hover:text-foreground/80">{{ __('Book a call') }}</a>.
                     </p>
                     <p class="mt-2 text-xs">
-                        Working with an AI agent? Hand it
+                        {{ __('Working with an AI agent? Hand it') }}
                         <a href="{{ route('llms') }}"
                             class="underline underline-offset-4 hover:text-foreground">llms.txt</a>
-                        or
+                        {{ __('or') }}
                         <a href="{{ route('llms.full') }}"
                             class="underline underline-offset-4 hover:text-foreground">llms-full.txt</a>.
                     </p>

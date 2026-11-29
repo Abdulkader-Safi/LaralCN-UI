@@ -37,15 +37,16 @@
 <div class="relative" dir="ltr">
     <button type="button" data-copy="{{ $code }}"
         class="group absolute right-3 top-3 z-10 rounded-md border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground">
-        <span class="group-data-[copied]:hidden">Copy</span>
-        <span class="hidden group-data-[copied]:inline">Copied!</span>
+        <span class="group-data-[copied]:hidden">{{ __('Copy') }}</span>
+        <span class="hidden group-data-[copied]:inline">{{ __('Copied!') }}</span>
     </button>
     <div
         {{ $attributes->merge(['class' => 'overflow-hidden rounded-lg border border-border']) }}>
         @if ($highlighted)
             {!! $highlighted !!}
         @else
-            <pre class="shiki"
+            {{-- app.js highlights this in the browser when the server could not. --}}
+            <pre class="shiki" data-highlight="{{ $language }}"
                 style="background-color:#24292e;color:#e1e4e8"><code>{{ $code }}</code></pre>
         @endif
     </div>

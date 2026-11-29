@@ -1,12 +1,10 @@
-<x-layouts.app :all="$categories" title="Components" :md-url="route('docs.index.md')">
+<x-layouts.app :all="$categories" :title="__('Components')" :md-url="route('docs.index.md')">
     <section class="mb-12">
         <h1 class="text-4xl font-bold tracking-tight">
             LaralCN-UI
         </h1>
         <p class="mt-3 max-w-2xl text-muted-foreground">
-            A shadcn-style, copy-and-own component system for Laravel &amp;
-            Blade. Pure Blade + Tailwind v4. {{ $total }} components.
-            Install via the CLI or copy the source straight from any page.
+            {{ __('A shadcn-style, copy-and-own component system for Laravel & Blade. Pure Blade + Tailwind v4. :total components. Install via the CLI or copy the source straight from any page.', ['total' => $total]) }}
         </p>
 
         <div
@@ -19,14 +17,14 @@
 
     @foreach ($categories as $category => $items)
         <section class="mb-10">
-            <h2 class="mb-4 text-lg font-semibold">{{ $category }}</h2>
+            <h2 class="mb-4 text-lg font-semibold">{{ __($category) }}</h2>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($items as $item)
                     <a href="{{ route('docs.show', $item['name']) }}"
                         class="block rounded-lg border border-border bg-card p-5 text-card-foreground transition-colors hover:border-foreground/30">
                         <span class="font-medium">{{ $item['name'] }}</span>
                         <p class="mt-1 text-sm text-muted-foreground">
-                            {{ $item['description'] }}
+                            {{ __($item['description']) }}
                         </p>
                     </a>
                 @endforeach

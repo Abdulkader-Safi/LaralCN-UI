@@ -31,7 +31,8 @@ final class DocsController extends Controller
                 ->sortBy(
                     fn(array $c) => array_search($c["name"], $showcase, true),
                 )
-                ->values(),
+                ->values()
+                ->map(fn(array $c) => $c + ["demo" => $this->demoView($c["name"])]),
         ]);
     }
 
@@ -64,9 +65,11 @@ final class DocsController extends Controller
             "source" => $files[0]["code"] ?? "",
             "files" => $files,
             "command" => $this->registry->command($name),
-            "demoView" => "examples.{$name}",
-            "hasDemo" => view()->exists("examples.{$name}"),
-            "demoSource" => $this->exampleSource("{$name}.blade.php"),
+            "demoView" => $demo = $this->demoView($name),
+            "hasDemo" => view()->exists($demo),
+            "demoSource" => $this->exampleSource(
+                str_replace(".", "/", substr($demo, strlen("examples."))) . ".blade.php",
+            ),
             "usageSource" => $this->exampleSource("{$name}.usage.blade.php"),
             "propsSource" => BladeDoc::props($files[0]["code"] ?? ""),
             "all" => $this->registry->byCategory(),
@@ -146,8 +149,8 @@ final class DocsController extends Controller
                         $entry["files"][0]["source"],
                     ),
             "command" => $this->registry->command("button"),
-            "demoView" => "examples.button",
-            "hasDemo" => view()->exists("examples.button"),
+            "demoView" => $demo = $this->demoView("button"),
+            "hasDemo" => view()->exists($demo),
         ]);
     }
 
@@ -232,6 +235,17 @@ final class DocsController extends Controller
      * usage boilerplate). These live in the app's view tree, not the
      * registry, so they are read directly. Returns null when absent.
      */
+    /**
+     * The demo for the current language: examples/ar/button.blade.php on an
+     * /ar page when it exists, otherwise the English examples/button.blade.php.
+     */
+    private function demoView(string $name): string
+    {
+        $localized = "examples." . app()->getLocale() . ".{$name}";
+
+        return view()->exists($localized) ? $localized : "examples.{$name}";
+    }
+
     private function exampleSource(string $relative): ?string
     {
         $path = resource_path("views/examples/" . $relative);
