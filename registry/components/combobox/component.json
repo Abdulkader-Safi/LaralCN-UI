@@ -1,0 +1,18 @@
+{
+  "name": "combobox",
+  "type": "component",
+  "description": "Searchable select: a trigger opens a filterable list of options with full keyboard support. Submits with the form through a hidden input.",
+  "category": "Forms",
+  "dependencies": {
+    "components": [],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    { "path": "combobox.blade.php", "source": "files/combobox.blade.php" }
+  ],
+  "tailwind": {
+    "cssVars": ["--input", "--popover", "--popover-foreground", "--accent", "--accent-foreground", "--muted-foreground", "--ring", "--radius"],
+    "notes": "Pass `name`, `:options` as `['value' => 'Label']` and an optional `value`; `placeholder`, `search-placeholder` and `empty` set the copy. A hidden input carries the value and fires bubbling `input` and `change` events, and receives `wire:model`, `x-model` and other unknown attributes, while `id` goes on the trigger so a label can point at it. Ships its own inline script, no JS dependencies."
+  }
+}

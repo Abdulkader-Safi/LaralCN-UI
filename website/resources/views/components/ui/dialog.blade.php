@@ -131,11 +131,12 @@
             });
 
             // Esc: animate out instead of the instant native dismissal.
+            // cancel does not bubble, so listen in the capture phase.
             document.addEventListener('cancel', function(event) {
                 if (!event.target.matches('[data-ui-dialog]')) return;
                 event.preventDefault();
                 close(event.target);
-            });
+            }, true);
         })();
     </script>
 @endonce

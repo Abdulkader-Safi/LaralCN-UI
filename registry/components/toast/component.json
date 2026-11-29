@@ -1,22 +1,33 @@
 {
   "name": "toast",
   "type": "component",
-  "description": "Toast region; dispatch a `toast` window event to show one.",
+  "description": "Toast queue: dispatch a toast window event or call toast() for stacked notifications with variants, actions and in-place updates.",
   "category": "Feedback",
   "dependencies": {
     "components": [],
     "js": [],
-    "composer": ["gehrisandro/tailwind-merge-laravel"]
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
   },
-  "files": [{ "path": "toast.blade.php", "source": "files/toast.blade.php" }],
+  "files": [
+    {
+      "path": "toast.blade.php",
+      "source": "files/toast.blade.php"
+    }
+  ],
   "tailwind": {
     "cssVars": [
       "--background",
       "--border",
       "--foreground",
       "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--destructive",
+      "--ring",
       "--radius"
     ],
-    "notes": "Ships its own inline <script>; no JS dependencies. Place once near </body>. Trigger with: window.dispatchEvent(new CustomEvent('toast', { detail: { title, description, duration } })). position: bottom-right|bottom-left|top-right|top-left."
+    "notes": "Place one region near `</body>`; it ships its own inline script. Show a toast with `window.dispatchEvent(new CustomEvent('toast', { detail: { title, description, variant, duration, id, action } }))` or the `toast.success(title, options)` helpers, which return the id. Reusing an `id` updates that toast (loading to success), `duration: 0` keeps it open, and `action: { label, event }` fires a window event of that name. Props: `position`, `max`, `label`, `close-label`."
   }
 }

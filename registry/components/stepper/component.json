@@ -1,0 +1,27 @@
+{
+  "name": "stepper",
+  "type": "component",
+  "description": "Shows progress through a multi-step flow: completed, current, upcoming and failed steps, horizontal or vertical.",
+  "category": "Navigation",
+  "dependencies": {
+    "components": [],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [{ "path": "stepper.blade.php", "source": "files/stepper.blade.php" }],
+  "tailwind": {
+    "cssVars": [
+      "--primary",
+      "--primary-foreground",
+      "--destructive",
+      "--destructive-foreground",
+      "--border",
+      "--input",
+      "--background",
+      "--foreground",
+      "--muted-foreground",
+      "--ring"
+    ],
+    "notes": "Pure markup, no JavaScript: the server decides `current` (1-based; past the last step marks all complete). `steps` takes strings or `['title', 'description', 'href']` arrays; `href` only links completed steps. `orientation` is `horizontal` or `vertical`, `error` marks a failed step, and `labels` overrides the screen-reader status words (`complete`, `current`, `upcoming`, `error`)."
+  }
+}

@@ -82,6 +82,12 @@ it("renders compound (namespaced, multi-file) components", function (
 
     expect(trim($html))->not->toBeEmpty();
 })->with([
+    ['<x-ui.date-picker name="due_at" value="2026-12-01" min="2026-11-01" max="2027-01-31" mode="single" placeholder="Pick a date" />'],
+    ['<x-ui.data-table :columns="[\'email\' => \'Email\']" :rows="[[\'id\' => 1, \'email\' => \'a@example.com\']]" sortable selectable searchable :per-page="10" />'],
+    ['<x-ui.file-upload name="attachments[]" multiple accept=".png,.jpg,.pdf" max-size="10MB" />'],
+    ['<x-ui.combobox name="framework" :options="[\'laravel\' => \'Laravel\', \'rails\' => \'Rails\']" value="rails" />'],
+    ['<x-ui.command :groups="[\'Pages\' => [[\'label\' => \'Profile\', \'href\' => \'/profile\', \'shortcut\' => \'⌘P\']], \'Actions\' => [[\'label\' => \'New invoice\', \'value\' => \'new-invoice\']]]" />'],
+    ['<x-ui.stepper :steps="[\'Account\', [\'title\' => \'Billing\', \'description\' => \'Plan\'], \'Confirm\']" :current="2" :error="3" orientation="vertical" />'],
     "collapsible" => [
         "<x-ui.collapsible><x-ui.collapsible.trigger>Toggle</x-ui.collapsible.trigger><x-ui.collapsible.content>Body</x-ui.collapsible.content></x-ui.collapsible>",
     ],

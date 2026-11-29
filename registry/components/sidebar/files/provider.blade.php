@@ -87,11 +87,12 @@
                 if (backdrop) toggle(backdrop.closest('[data-ui-sidebar-provider]'));
             });
 
+            // cancel does not bubble, so listen in the capture phase.
             document.addEventListener('cancel', function(event) {
                 if (!event.target.matches('[data-ui-sidebar-mobile]')) return;
                 event.preventDefault();
                 toggle(event.target.closest('[data-ui-sidebar-provider]'));
-            });
+            }, true);
 
             document.addEventListener('keydown', function(event) {
                 if (event.key !== 'b' || !(event.metaKey || event.ctrlKey)) return;

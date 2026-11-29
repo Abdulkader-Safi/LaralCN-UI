@@ -1,0 +1,18 @@
+{
+  "name": "data-table",
+  "type": "component",
+  "description": "Table built from columns and rows with client-side filter, sortable headers, row selection and pagination.",
+  "category": "Data Display",
+  "dependencies": {
+    "components": [],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    { "path": "data-table.blade.php", "source": "files/data-table.blade.php" }
+  ],
+  "tailwind": {
+    "cssVars": ["--muted", "--muted-foreground", "--border", "--input", "--accent", "--ring", "--radius"],
+    "notes": "Pass `columns` (`['email' => 'Email']` or `['amount' => ['label' => 'Amount', 'align' => 'end', 'format' => fn ($value, $row) => ...]]`) and `rows` (arrays or objects); `format` changes the display while the raw value drives sorting. `sortable`, `searchable`, `selectable` and `per-page` work on the rendered rows only, so pass a paginator's items and render `pagination` below for large data. Selected rows submit as `selected[]` (`select-name`, value from `row-key`), and the root fires `data-table-select` with `detail.selected`."
+  }
+}
