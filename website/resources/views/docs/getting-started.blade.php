@@ -1,11 +1,14 @@
-<x-layouts.app :all="$all" title="Getting Started">
+<x-layouts.app :all="$all" title="Getting started">
     <div class="mb-10">
         <p class="text-sm text-muted-foreground">Guide</p>
-        <h1 class="mt-1 text-3xl font-bold tracking-tight">Getting Started</h1>
+        <h1 class="mt-1 text-3xl font-bold tracking-tight">Getting started</h1>
         <p class="mt-2 max-w-2xl text-muted-foreground">
             LaralCN-UI is copy-and-own: there is no runtime library. You install
             a small dev CLI, then pull plain Blade components into your own
             source tree. Here is the path from zero to your first component.
+        </p>
+        <p class="mt-3 max-w-2xl text-sm text-muted-foreground">
+            Requires Laravel with Tailwind CSS v4.
         </p>
     </div>
 
@@ -93,6 +96,21 @@
         @endif
     </section>
 
+    {{-- Step 5 --}}
+    <section class="mb-10">
+        <h2 class="text-lg font-semibold tracking-tight">
+            <span class="text-muted-foreground">5.</span> Add a block
+        </h2>
+        <p class="mt-1 text-sm text-muted-foreground">
+            Blocks are ready-made sections: navbars, footers, and a full app
+            sidebar. One command copies the block and every component it uses.
+        </p>
+        <div
+            class="mt-3 rounded-lg border border-border bg-card p-4 font-mono text-sm text-card-foreground">
+            php artisan ui:add-block navbar-01
+        </div>
+    </section>
+
     {{-- Next --}}
     <section class="border-t border-border pt-8">
         <h2 class="text-lg font-semibold tracking-tight">Next steps</h2>
@@ -100,6 +118,10 @@
             <a href="{{ route('docs.index') }}"
                 class="rounded-md border border-border px-4 py-2 hover:bg-accent hover:text-accent-foreground">
                 Browse all components
+            </a>
+            <a href="{{ route('blocks.index') }}"
+                class="rounded-md border border-border px-4 py-2 hover:bg-accent hover:text-accent-foreground">
+                Browse blocks
             </a>
             <a href="{{ route('docs.theming') }}"
                 class="rounded-md border border-border px-4 py-2 hover:bg-accent hover:text-accent-foreground">

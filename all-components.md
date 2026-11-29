@@ -25,7 +25,7 @@ Legend: ✅ have it · ⚠️ partial / different flavor · ❌ not yet
 | 12  | Carousel         | ✅       | `carousel`      | CSS scroll-snap slides with arrow controls                               |
 | 13  | Chart            | ❌       | —               |                                                                          |
 | 14  | Checkbox         | ✅       | `checkbox`      | Native `<input type=checkbox>` styled to match                           |
-| 15  | Collapsible      | ✅       | `collapsible`   | Alpine + @alpinejs/collapse; namespaced (index/trigger/content)          |
+| 15  | Collapsible      | ✅       | `collapsible`   | Inline `<script>`, no JS deps; namespaced (index/trigger/content)       |
 | 16  | Combobox         | ❌       | —               |                                                                          |
 | 17  | Command          | ❌       | —               |                                                                          |
 | 18  | Context Menu     | ❌       | —               | We have `dropdown-menu` (click), not right-click context menu            |
@@ -55,7 +55,7 @@ Legend: ✅ have it · ⚠️ partial / different flavor · ❌ not yet
 | 42  | Scroll Area      | ✅       | `scroll-area`   | Themed scrollbar on a native scroll container                            |
 | 43  | Select           | ⚠️       | `select`        | We ship the **native** select, not the Radix popover/combobox select     |
 | 44  | Separator        | ✅       | `separator`     |                                                                          |
-| 45  | Sheet            | ✅       | `sheet`         | Off-canvas overlay; `side=top\|right\|bottom\|left`, Alpine x-trap       |
+| 45  | Sheet            | ✅       | `sheet`         | Native `<dialog>`; `side=top\|right\|bottom\|left`, no JS deps          |
 | 46  | Sidebar          | ✅       | `sidebar`       | 22-part compound: icon-collapse, mobile off-canvas, cookie + Ctrl/Cmd-B  |
 | 47  | Skeleton         | ✅       | `skeleton`      | Loading placeholder                                                      |
 | 48  | Slider           | ✅       | `slider`        | Native `<input type=range>`, submits with the form                       |

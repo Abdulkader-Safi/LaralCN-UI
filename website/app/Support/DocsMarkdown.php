@@ -21,7 +21,7 @@ final class DocsMarkdown
         $lines = [
             "# LaralCN-UI",
             "",
-            "> A shadcn-style, copy-and-own component system for Laravel and Blade. There is no runtime component library: `safi/laralcn-ui` is a CLI that copies plain `.blade.php` files into your own `resources/views/components/ui/` directory, where you own and edit them. Pure Blade + Tailwind v4, Alpine.js only where interactivity needs it.",
+            "> A shadcn-style, copy-and-own component system for Laravel and Blade. There is no runtime component library: `safi/laralcn-ui` is a CLI that copies plain `.blade.php` files into your own `resources/views/components/ui/` directory, where you own and edit them. Pure Blade + Tailwind v4, no Alpine: interactive components carry a small inline `<script>`.",
             "",
             "## Install",
             "",
@@ -291,6 +291,14 @@ final class DocsMarkdown
             "",
             "```css",
             trim($this->registry->themeCss()),
+            "```",
+            "",
+            "## Dark mode",
+            "",
+            "The dark tokens live under a `.dark` class. Put `class=\"dark\"` on `<html>`, or toggle it with `document.documentElement.classList.toggle('dark')`. Add this line to your stylesheet so Tailwind's `dark:` utilities follow the same class instead of the operating system setting:",
+            "",
+            "```css",
+            "@custom-variant dark (&:where(.dark, .dark *));",
             "```",
             "",
         ]);

@@ -44,6 +44,19 @@ document.addEventListener('click', (event) => {
     });
 });
 
+// Left/Right arrows move between tabs, as the ARIA tabs pattern expects.
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const tab = event.target.closest('[data-site-tab]');
+    if (!tab) return;
+
+    const tabs = [...tab.closest('[role=tablist]').querySelectorAll('[data-site-tab]')];
+    const step = event.key === 'ArrowRight' ? 1 : -1;
+    const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
+    next.focus();
+    next.click();
+});
+
 // Dark-mode switch in the header.
 document.addEventListener('click', (event) => {
     if (!event.target.closest('[data-theme-toggle]')) return;
