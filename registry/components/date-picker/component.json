@@ -1,0 +1,18 @@
+{
+  "name": "date-picker",
+  "type": "component",
+  "description": "Input-style button that opens a calendar popover. Single date or range, min/max, keyboard navigation, localized month and day names, submits Y-m-d with the form.",
+  "category": "Forms",
+  "dependencies": {
+    "components": [],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    { "path": "date-picker.blade.php", "source": "files/date-picker.blade.php" }
+  ],
+  "tailwind": {
+    "cssVars": ["--popover", "--popover-foreground", "--primary", "--primary-foreground", "--accent", "--accent-foreground", "--input", "--ring", "--radius"],
+    "notes": "Ships its own inline <script>; no JS dependencies. A hidden input named `name` holds `Y-m-d` (with `mode=\"range\"`, one value `start,end`) and fires bubbling `input` and `change` events, so `wire:model`, `x-model` and other attributes pass through to it; `id` and `aria-*` go to the trigger. Props: `value`, `min`, `max`, `placeholder`, `disabled`, `week-starts-on` (0-6), `locale` (defaults to the page's `<html lang>`), `previous-label`, `next-label`."
+  }
+}

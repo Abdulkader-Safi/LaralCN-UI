@@ -160,6 +160,58 @@
             }
         },
         {
+            "name": "combobox",
+            "type": "component",
+            "description": "Searchable select: a trigger opens a filterable list of options with full keyboard support. Submits with the form through a hidden input.",
+            "category": "Forms",
+            "dependencies": {
+                "components": [],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "command",
+            "type": "component",
+            "description": "Command palette on a native dialog: opens with Cmd/Ctrl+K, filters grouped items as you type, navigates to links or dispatches a command-select event.",
+            "category": "Navigation",
+            "dependencies": {
+                "components": [],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "data-table",
+            "type": "component",
+            "description": "Table built from columns and rows with client-side filter, sortable headers, row selection and pagination.",
+            "category": "Data Display",
+            "dependencies": {
+                "components": [],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "date-picker",
+            "type": "component",
+            "description": "Input-style button that opens a calendar popover. Single date or range, min/max, keyboard navigation, localized month and day names, submits Y-m-d with the form.",
+            "category": "Forms",
+            "dependencies": {
+                "components": [],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
             "name": "dialog",
             "type": "component",
             "description": "Modal dialog with focus trap, backdrop, and Esc-to-close.",
@@ -179,6 +231,19 @@
             "type": "component",
             "description": "Click-triggered menu with outside-click and Esc to close.",
             "category": "Overlays",
+            "dependencies": {
+                "components": [],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "file-upload",
+            "type": "component",
+            "description": "Drag-and-drop dropzone over a native file input, with a file list, image previews and client-side type and size checks.",
+            "category": "Forms",
             "dependencies": {
                 "components": [],
                 "js": [],
@@ -357,6 +422,19 @@
             }
         },
         {
+            "name": "stepper",
+            "type": "component",
+            "description": "Shows progress through a multi-step flow: completed, current, upcoming and failed steps, horizontal or vertical.",
+            "category": "Navigation",
+            "dependencies": {
+                "components": [],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
             "name": "switch",
             "type": "component",
             "description": "Toggle switch built on a native checkbox, submits with the form.",
@@ -411,7 +489,7 @@
         {
             "name": "toast",
             "type": "component",
-            "description": "Toast region; dispatch a `toast` window event to show one.",
+            "description": "Toast queue: dispatch a toast window event or call toast() for stacked notifications with variants, actions and in-place updates.",
             "category": "Feedback",
             "dependencies": {
                 "components": [],

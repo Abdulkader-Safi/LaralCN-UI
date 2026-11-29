@@ -1,0 +1,18 @@
+{
+  "name": "command",
+  "type": "component",
+  "description": "Command palette on a native dialog: opens with Cmd/Ctrl+K, filters grouped items as you type, navigates to links or dispatches a command-select event.",
+  "category": "Navigation",
+  "dependencies": {
+    "components": [],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    { "path": "command.blade.php", "source": "files/command.blade.php" }
+  ],
+  "tailwind": {
+    "cssVars": ["--input", "--popover", "--popover-foreground", "--accent", "--accent-foreground", "--muted", "--muted-foreground", "--border", "--ring", "--radius"],
+    "notes": "Pass `:groups` as `['Heading' => [['label' => ..., 'href' => ...], ['label' => ..., 'value' => ...]]]`; items with `href` navigate, items with `value` dispatch a bubbling `command-select` event (detail `{ value, label }`) that reaches `window`. `shortcut` (default `k`, empty to disable) binds Cmd/Ctrl+key, an optional `trigger` slot replaces the default search button, and `placeholder`, `search-placeholder`, `empty` and `label` set the copy."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "file-upload",
+  "type": "component",
+  "description": "Drag-and-drop dropzone over a native file input, with a file list, image previews and client-side type and size checks.",
+  "category": "Forms",
+  "dependencies": {
+    "components": [],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    { "path": "file-upload.blade.php", "source": "files/file-upload.blade.php" }
+  ],
+  "tailwind": {
+    "cssVars": ["--input", "--primary", "--accent", "--muted", "--muted-foreground", "--destructive", "--ring", "--radius"],
+    "notes": "The native file input stays the submitted field: `name`, `wire:model`, `id` and `required` pass through to it, and it fires `change` after every drop or removal. `accept` and `max-size` (bytes or `10MB`) are checked in the browser; rejected files are listed with an error and never added. It does not upload: send `new FormData(form)` with `fetch`, or use Livewire `WithFileUploads`."
+  }
+}

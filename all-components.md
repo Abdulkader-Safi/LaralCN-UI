@@ -3,7 +3,7 @@
 Comparison of every component listed at [ui.shadcn.com/docs/components](https://ui.shadcn.com/docs/components)
 against what LaralCN-UI currently ships in `registry/components/`.
 
-**Coverage: 35 / 59 shadcn entries.** (Several shadcn "entries" are guides/providers,
+**Coverage: 39 / 59 shadcn entries.** (Several shadcn "entries" are guides/providers,
 not real components — see notes.) Plus 15 **blocks** assembled from these components —
 see [`/blocks`](./website) on the site.
 
@@ -26,11 +26,11 @@ Legend: ✅ have it · ⚠️ partial / different flavor · ❌ not yet
 | 13  | Chart            | ❌       | —               |                                                                          |
 | 14  | Checkbox         | ✅       | `checkbox`      | Native `<input type=checkbox>` styled to match                           |
 | 15  | Collapsible      | ✅       | `collapsible`   | Inline `<script>`, no JS deps; namespaced (index/trigger/content)       |
-| 16  | Combobox         | ❌       | —               |                                                                          |
-| 17  | Command          | ❌       | —               |                                                                          |
+| 16  | Combobox         | ✅        | `combobox`      | Searchable select over a hidden input; filters, keyboard, `wire:model`   |
+| 17  | Command          | ✅        | `command`       | Native `<dialog>` palette, Cmd/Ctrl+K, links or a `command-select` event |
 | 18  | Context Menu     | ❌       | —               | We have `dropdown-menu` (click), not right-click context menu            |
-| 19  | Data Table       | ❌       | —               | We have a basic `table`, not the sortable/filterable data table          |
-| 20  | Date Picker      | ❌       | —               |                                                                          |
+| 19  | Data Table       | ✅        | `data-table`    | Columns + rows; client filter, sort, row selection, pagination           |
+| 20  | Date Picker      | ✅        | `date-picker`   | Calendar popover, single or range, localized names, submits `Y-m-d`      |
 | 21  | Dialog           | ✅       | `dialog`        |                                                                          |
 | 22  | Direction        | ❌       | —               | Not a component (RTL provider doc)                                       |
 | 23  | Drawer           | ❌       | —               |                                                                          |
@@ -59,7 +59,7 @@ Legend: ✅ have it · ⚠️ partial / different flavor · ❌ not yet
 | 46  | Sidebar          | ✅       | `sidebar`       | 22-part compound: icon-collapse, mobile off-canvas, cookie + Ctrl/Cmd-B  |
 | 47  | Skeleton         | ✅       | `skeleton`      | Loading placeholder                                                      |
 | 48  | Slider           | ✅       | `slider`        | Native `<input type=range>`, submits with the form                       |
-| 49  | Sonner           | ⚠️       | `toast`         | Our `toast` is Sonner-style; shadcn now favors Sonner over the old Toast |
+| 49  | Sonner           | ✅        | `toast`         | Toast queue: variants, actions, in-place updates, `toast()` helper       |
 | 50  | Spinner          | ❌       | —               |                                                                          |
 | 51  | Switch           | ✅       | `switch`        |                                                                          |
 | 52  | Table            | ✅       | `table`         | Basic table (not Data Table)                                             |
@@ -71,13 +71,16 @@ Legend: ✅ have it · ⚠️ partial / different flavor · ❌ not yet
 | 58  | Tooltip          | ✅       | `tooltip`       |                                                                          |
 | 59  | Typography       | ❌       | —               | Not a component (styling guide)                                          |
 
-## What we have (35)
+## What we have (41)
 
 `accordion`, `alert`, `alert-dialog`, `aspect-ratio`, `avatar`, `badge`, `breadcrumb`,
-`button`, `card`, `carousel`, `checkbox`, `collapsible`, `dialog`, `dropdown-menu`,
-`hover-card`, `input`, `label`, `pagination`, `progress`, `radio`, `scroll-area`,
-`select`, `separator`, `sheet`, `sidebar`, `skeleton`, `slider`, `switch`, `table`,
+`button`, `card`, `carousel`, `checkbox`, `collapsible`, `combobox`, `command`,
+`data-table`, `date-picker`, `dialog`, `dropdown-menu`, `file-upload`, `hover-card`,
+`input`, `label`, `pagination`, `progress`, `radio`, `scroll-area`, `select`,
+`separator`, `sheet`, `sidebar`, `skeleton`, `slider`, `stepper`, `switch`, `table`,
 `tabs`, `textarea`, `toast`, `toggle`, `toggle-group`, `tooltip`
+
+`file-upload` and `stepper` have no shadcn counterpart, so they are not in the table above.
 
 ## Blocks (15)
 
@@ -107,9 +110,9 @@ the site's **Blocks** page (`/blocks`).
 ## Missing (high-value candidates to add next)
 
 - **Overlays:** Drawer, Popover, Context Menu
-- **Forms/inputs:** Combobox, Input OTP, Input Group, Field, Date Picker, Calendar, Button Group
-- **Navigation:** Navigation Menu, Menubar, Command
-- **Feedback/display:** Spinner, Empty, Item, Kbd, Resizable, Chart, Data Table
+- **Forms/inputs:** Input OTP, Input Group, Field, Calendar, Button Group
+- **Navigation:** Navigation Menu, Menubar
+- **Feedback/display:** Spinner, Empty, Item, Kbd, Resizable, Chart
 
 > Notes: **Direction** and **Typography** are docs/guides upstream, not installable
 > components. **Select** is counted as a "have" only in its native flavor (it covers
