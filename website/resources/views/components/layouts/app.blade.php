@@ -18,7 +18,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt"
-        content="Plate I: the twenty-five LaralCN-UI primitives drawn as specimens.">
+        content="Plate I: the 35 LaralCN-UI components drawn as specimens.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $title ?? 'LaralCN-UI' }}, LaralCN-UI">
     <meta name="twitter:description"
@@ -35,7 +35,7 @@
         $navLinks = [
             [
                 'route' => 'docs.getting-started',
-                'label' => 'Getting Started',
+                'label' => 'Getting started',
                 'match' => 'docs.getting-started',
             ],
             [
@@ -193,7 +193,7 @@
                                     d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
                             </svg>
                             <span class="group-data-[copied]:hidden">Copy
-                                Page</span>
+                                page</span>
                             <span
                                 class="hidden group-data-[copied]:inline">Copied!</span>
                         </button>
@@ -241,6 +241,13 @@
                         class="font-medium text-foreground underline underline-offset-4 hover:text-foreground/80">
                         Abdulkader Safi
                     </a>
+                    <p class="mt-2">
+                        Need a Laravel site built with these components?
+                        <a href="https://cal.com/abdulkader-safi/book-a-call"
+                            target="_blank" rel="noopener noreferrer"
+                            class="font-medium text-foreground underline underline-offset-4 hover:text-foreground/80">Book
+                            a call</a>.
+                    </p>
                     <p class="mt-2 text-xs">
                         Working with an AI agent? Hand it
                         <a href="{{ route('llms') }}"

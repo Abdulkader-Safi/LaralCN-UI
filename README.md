@@ -4,7 +4,7 @@ A shadcn/ui-style **copy-and-own** component system for Laravel & Blade.
 
 LaralCN-UI is **not** a component library. You do not depend on a runtime package for the components. You pull individual components into your own project as plain `.blade.php` files that you fully own and can edit.
 
-- **25 components + blocks.** Matched to current shadcn/ui (OKLCH theme, Tailwind v4 sizing/variants), including a full composable `sidebar` and the `sidebar-01` block.
+- **35 components and 15 blocks.** Matched to current shadcn/ui (OKLCH theme, Tailwind v4 sizing/variants), including a full composable `sidebar` and the `sidebar-01` block.
 - **Pure Blade + Tailwind v4.** No React/Vue, no Alpine, no npm package at all. Interactive components carry their own plain-JavaScript `<script>` in the same file.
 - **Two channels.** Install via Artisan CLI, or copy from the website.
 - **Yours to edit.** Components live in your source tree. No version coupling.
@@ -22,7 +22,7 @@ php artisan ui:add button                # per component
 <x-ui.button variant="destructive">Delete</x-ui.button>
 ```
 
-Commands: `ui:init`, `ui:add`, `ui:list`, `ui:diff`. The CLI is Laravel-only.
+Commands: `ui:init`, `ui:add`, `ui:add-block`, `ui:list`, `ui:diff`. The CLI is Laravel-only.
 
 ## Channel B: copy from the website
 

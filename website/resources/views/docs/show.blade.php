@@ -16,19 +16,19 @@
 
     {{-- Preview / Code --}}
     <section class="mb-10" data-site-tabs>
-        <div class="mb-3 flex items-center gap-1 border-b border-border text-sm">
-            <button type="button" data-site-tab="preview" aria-selected="true"
+        <div role="tablist" class="mb-3 flex items-center gap-1 border-b border-border text-sm">
+            <button type="button" role="tab" id="tab-preview" aria-controls="panel-preview" data-site-tab="preview" aria-selected="true"
                 class="-mb-px border-b-2 px-3 py-2 font-medium transition-colors border-transparent text-muted-foreground hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground">
                 Preview
             </button>
-            <button type="button" data-site-tab="code" aria-selected="false"
+            <button type="button" role="tab" id="tab-code" aria-controls="panel-code" data-site-tab="code" aria-selected="false"
                 class="-mb-px border-b-2 px-3 py-2 font-medium transition-colors border-transparent text-muted-foreground hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground">
                 Code
             </button>
         </div>
 
-        <div data-site-panel="preview"
-            class="flex min-h-[280px] items-center justify-center rounded-lg border border-border bg-card p-10">
+        <div role="tabpanel" id="panel-preview" aria-labelledby="tab-preview" data-site-panel="preview"
+            class="flex min-h-[180px] items-center justify-center rounded-lg border border-border bg-card p-6 sm:p-8">
             @if ($hasDemo)
                 @include($demoView)
             @else
@@ -38,9 +38,9 @@
             @endif
         </div>
 
-        <div data-site-panel="code" class="hidden">
+        <div role="tabpanel" id="panel-code" aria-labelledby="tab-code" data-site-panel="code" class="hidden">
             @if ($demoSource !== null)
-                <x-code-block :code="$demoSource" class="min-h-[280px]" />
+                <x-code-block :code="$demoSource" class="min-h-[180px]" />
             @else
                 <p class="text-sm text-muted-foreground">
                     No example source available.
@@ -54,22 +54,22 @@
         <h2 class="mb-3 text-xl font-semibold tracking-tight">Installation</h2>
 
         <div
-            class="mb-3 flex items-center gap-1 border-b border-border text-sm">
-            <button type="button" data-site-tab="command" aria-selected="true"
+            role="tablist" class="mb-3 flex items-center gap-1 border-b border-border text-sm">
+            <button type="button" role="tab" id="tab-command" aria-controls="panel-command" data-site-tab="command" aria-selected="true"
                 class="-mb-px border-b-2 px-3 py-2 font-medium transition-colors border-transparent text-muted-foreground hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground">
                 Command
             </button>
-            <button type="button" data-site-tab="manual" aria-selected="false"
+            <button type="button" role="tab" id="tab-manual" aria-controls="panel-manual" data-site-tab="manual" aria-selected="false"
                 class="-mb-px border-b-2 px-3 py-2 font-medium transition-colors border-transparent text-muted-foreground hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground">
                 Manual
             </button>
         </div>
 
-        <div data-site-panel="command">
+        <div role="tabpanel" id="panel-command" aria-labelledby="tab-command" data-site-panel="command">
             <x-code-block :code="$command" language="bash" />
         </div>
 
-        <div data-site-panel="manual" class="hidden space-y-6">
+        <div role="tabpanel" id="panel-manual" aria-labelledby="tab-manual" data-site-panel="manual" class="hidden space-y-6">
             <div>
                 <p class="mb-2 text-sm font-medium">
                     <span class="text-muted-foreground">1.</span>
