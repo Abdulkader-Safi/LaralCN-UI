@@ -21,12 +21,13 @@
         <p class="max-w-2xl text-sm text-muted-foreground">
             The dark tokens live under a <code>.dark</code> class. Put
             <code>class="dark"</code> on your <code>&lt;html&gt;</code> tag, or
-            toggle it from a button. Also add the line below to your stylesheet,
-            so Tailwind's <code>dark:</code> utilities follow the same class
-            instead of the operating system setting.
+            toggle it from a button. The theme block's
+            <code>@@custom-variant dark</code> line makes Tailwind's
+            <code>dark:</code> utilities follow the same class instead of the
+            operating system setting. If your stylesheet has an older copy of
+            the block, re-run <code>php artisan ui:init</code> to pick it up.
         </p>
-        <div class="mt-3 space-y-3">
-            <x-code-block :code="'@custom-variant dark (&:where(.dark, .dark *));'" language="css" />
+        <div class="mt-3">
             <x-code-block :code="'document.documentElement.classList.toggle(\'dark\');'" language="js" />
         </div>
     </section>

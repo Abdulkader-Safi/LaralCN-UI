@@ -21,6 +21,13 @@
  * files. Channel B users: copy this whole block into your app stylesheet once.
  */
 
+/*
+ * The dark tokens below live under a .dark class. Tailwind v4's dark: variant
+ * follows prefers-color-scheme by default, so point it at the same class or
+ * dark: utilities and the tokens disagree whenever the OS and the class do.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
     --radius: 0.625rem;
     --background: oklch(1 0 0);

@@ -295,11 +295,7 @@ final class DocsMarkdown
             "",
             "## Dark mode",
             "",
-            "The dark tokens live under a `.dark` class. Put `class=\"dark\"` on `<html>`, or toggle it with `document.documentElement.classList.toggle('dark')`. Add this line to your stylesheet so Tailwind's `dark:` utilities follow the same class instead of the operating system setting:",
-            "",
-            "```css",
-            "@custom-variant dark (&:where(.dark, .dark *));",
-            "```",
+            "The dark tokens live under a `.dark` class. Put `class=\"dark\"` on `<html>`, or toggle it with `document.documentElement.classList.toggle('dark')`. The theme block's `@custom-variant dark` line makes Tailwind's `dark:` utilities follow the same class instead of the operating system setting. If your stylesheet has an older copy of the block, re-run `php artisan ui:init` to pick it up.",
             "",
         ]);
     }

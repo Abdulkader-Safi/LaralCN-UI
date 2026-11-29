@@ -6,6 +6,7 @@ namespace Safi\LaralcnUi\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Composer;
 use Safi\LaralcnUi\Console\Concerns\InteractsWithProject;
 use Safi\LaralcnUi\Support\ThemeInjector;
 
@@ -19,7 +20,11 @@ final class InitCommand extends Command
 
     private const TAILWIND_MERGE = "gehrisandro/tailwind-merge-laravel";
 
-    public function handle(Filesystem $files, ThemeInjector $injector): int
+    public function handle(
+        Filesystem $files,
+        ThemeInjector $injector,
+        Composer $composer,
+    ): int
     {
         $this->components->info("LaralCN-UI setup");
 
@@ -61,23 +66,26 @@ final class InitCommand extends Command
             ),
         );
 
-        // 5. tailwind-merge dependency (required by every component).
+        // 5. tailwind-merge dependency. Every component calls it, so a missing
+        // package breaks the first render: install it or exit non-zero.
         if ($this->composerHas(self::TAILWIND_MERGE)) {
             $this->line(
                 "  <fg=green>✓</> " . self::TAILWIND_MERGE . " installed",
             );
-        } else {
+        } elseif (!$this->installTailwindMerge($composer)) {
             $this->newLine();
-            $this->warn(
-                "  Components need " .
+            $this->error(
+                "Components need " .
                     self::TAILWIND_MERGE .
-                    " so class overrides work.",
+                    " and it is not installed.",
             );
             $this->line(
-                "  Run:  <fg=cyan>composer require " .
+                "  Run <fg=cyan>composer require " .
                     self::TAILWIND_MERGE .
-                    "</>",
+                    "</>, then re-run <fg=cyan>php artisan ui:init</>.",
             );
+
+            return self::FAILURE;
         }
 
         // Interactive components carry their own inline <script>, so there is
@@ -89,6 +97,33 @@ final class InitCommand extends Command
         );
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Offer to run `composer require`. Non-interactive runs (CI, -n) never
+     * install anything on their own: they get the failure and the command.
+     */
+    private function installTailwindMerge(Composer $composer): bool
+    {
+        if (
+            !$this->input->isInteractive() ||
+            !$this->confirm(
+                self::TAILWIND_MERGE . " is missing. Install it now?",
+                true,
+            )
+        ) {
+            return false;
+        }
+
+        if (!$composer->requirePackages([self::TAILWIND_MERGE], false, $this->output)) {
+            return false;
+        }
+
+        $this->line(
+            "  <fg=green>✓</> " . self::TAILWIND_MERGE . " installed",
+        );
+
+        return true;
     }
 
     private function hasTailwindV4(): bool
