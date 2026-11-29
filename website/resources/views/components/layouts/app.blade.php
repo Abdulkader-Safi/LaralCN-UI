@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+@php
+    $locales = config('docs.locales');
+    $locale = app()->getLocale();
+@endphp
+<html lang="{{ $locale }}" dir="{{ $locales[$locale]['dir'] ?? 'ltr' }}">
 
 <head>
     <meta charset="utf-8">
@@ -25,12 +29,16 @@
         content="A shadcn-style copy-and-own Blade component system for Laravel.">
     <meta name="twitter:image" content="{{ url('og-image.png') }}">
 
+    @include('partials.prefs')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script defer src="https://u.abdulkadersafi.com/script.js"
         data-website-id="759e2030-fd85-4a3c-91c7-59f411fa5698"></script>
 </head>
 
 <body class="bg-background text-foreground antialiased">
+    <a href="#content"
+        class="sr-only z-50 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-4">Skip
+        to content</a>
     @php
         $navLinks = [
             [
@@ -58,6 +66,7 @@
                 'label' => 'Plain Blade',
                 'match' => 'docs.plain-blade',
             ],
+
         ];
     @endphp
 
@@ -83,7 +92,7 @@
                                 </svg>
                             </div>
                             <div
-                                class="grid flex-1 text-left text-sm leading-tight">
+                                class="grid flex-1 text-start text-sm leading-tight">
                                 <span
                                     class="truncate font-semibold">LaralCN-UI</span>
                                 <span
@@ -139,6 +148,47 @@
 
             {{-- Footer --}}
             <x-ui.sidebar.footer>
+                {{-- Language and theme. Each language is a URL prefix (/ar/...),
+                     listed in config/docs.php; the same page is linked in each.
+                     The theme is remembered by app.js. --}}
+                @php
+                    // The middleware has already stripped any prefix, so this is
+                    // the page's path in the default language.
+                    $page = request()->getRequestUri();
+                    $default = array_key_first($locales);
+                @endphp
+                <div class="flex items-center gap-2 px-2 pb-1">
+                    <nav aria-label="Language"
+                        class="flex items-center rounded-md shadow-xs">
+                        @foreach ($locales as $code => $meta)
+                            <a href="{{ request()->getSchemeAndHttpHost() . ($code === $default ? $page : '/' . $code . rtrim($page, '/')) }}"
+                                hreflang="{{ $code }}" lang="{{ $code }}"
+                                title="{{ $meta['name'] }}"
+                                @if ($code === $locale) aria-current="true" @endif
+                                class="-ms-px inline-flex h-8 min-w-8 items-center justify-center border border-input px-1.5 text-xs font-medium transition-colors first:ms-0 first:rounded-s-md last:rounded-e-md hover:bg-muted hover:text-muted-foreground aria-[current]:z-10 aria-[current]:bg-accent aria-[current]:text-accent-foreground">
+                                <span aria-hidden="true">{{ $meta['label'] }}</span>
+                                <span class="sr-only">{{ $meta['name'] }}</span>
+                            </a>
+                        @endforeach
+                    </nav>
+
+                    <x-ui.button variant="outline" size="icon" data-theme-toggle
+                        title="Toggle theme" aria-label="Toggle theme"
+                        class="size-8 shrink-0 text-muted-foreground">
+                        {{-- reicon outline moon and sun --}}
+                        <svg class="size-4 dark:hidden" viewBox="0 0 24 24"
+                            fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M11.0174 2.80157C6.37072 3.29221 2.75 7.22328 2.75 12C2.75 17.1086 6.89137 21.25 12 21.25C16.7767 21.25 20.7078 17.6293 21.1984 12.9826C19.8717 14.6669 17.8126 15.75 15.5 15.75C11.4959 15.75 8.25 12.5041 8.25 8.5C8.25 6.18738 9.33315 4.1283 11.0174 2.80157ZM1.25 12C1.25 6.06294 6.06294 1.25 12 1.25C12.7166 1.25 13.0754 1.82126 13.1368 2.27627C13.196 2.71398 13.0342 3.27065 12.531 3.57467C10.8627 4.5828 9.75 6.41182 9.75 8.5C9.75 11.6756 12.3244 14.25 15.5 14.25C17.5882 14.25 19.4172 13.1373 20.4253 11.469C20.7293 10.9658 21.286 10.804 21.7237 10.8632C22.1787 10.9246 22.75 11.2834 22.75 12C22.75 17.9371 17.9371 22.75 12 22.75C6.06294 22.75 1.25 17.9371 1.25 12Z" />
+                        </svg>
+                        <svg class="hidden size-4 dark:block" viewBox="0 0 24 24"
+                            fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M12 1.25C12.4142 1.25 12.75 1.58579 12.75 2V3C12.75 3.41421 12.4142 3.75 12 3.75C11.5858 3.75 11.25 3.41421 11.25 3V2C11.25 1.58579 11.5858 1.25 12 1.25ZM4.39861 4.39861C4.6915 4.10572 5.16638 4.10572 5.45927 4.39861L5.85211 4.79145C6.145 5.08434 6.145 5.55921 5.85211 5.85211C5.55921 6.145 5.08434 6.145 4.79145 5.85211L4.39861 5.45927C4.10572 5.16638 4.10572 4.6915 4.39861 4.39861ZM19.6011 4.39887C19.894 4.69176 19.894 5.16664 19.6011 5.45953L19.2083 5.85237C18.9154 6.14526 18.4405 6.14526 18.1476 5.85237C17.8547 5.55947 17.8547 5.0846 18.1476 4.79171L18.5405 4.39887C18.8334 4.10598 19.3082 4.10598 19.6011 4.39887ZM12 6.75C9.1005 6.75 6.75 9.1005 6.75 12C6.75 14.8995 9.1005 17.25 12 17.25C14.8995 17.25 17.25 14.8995 17.25 12C17.25 9.1005 14.8995 6.75 12 6.75ZM5.25 12C5.25 8.27208 8.27208 5.25 12 5.25C15.7279 5.25 18.75 8.27208 18.75 12C18.75 15.7279 15.7279 18.75 12 18.75C8.27208 18.75 5.25 15.7279 5.25 12ZM1.25 12C1.25 11.5858 1.58579 11.25 2 11.25H3C3.41421 11.25 3.75 11.5858 3.75 12C3.75 12.4142 3.41421 12.75 3 12.75H2C1.58579 12.75 1.25 12.4142 1.25 12ZM20.25 12C20.25 11.5858 20.5858 11.25 21 11.25H22C22.4142 11.25 22.75 11.5858 22.75 12C22.75 12.4142 22.4142 12.75 22 12.75H21C20.5858 12.75 20.25 12.4142 20.25 12ZM18.1476 18.1476C18.4405 17.8547 18.9154 17.8547 19.2083 18.1476L19.6011 18.5405C19.894 18.8334 19.894 19.3082 19.6011 19.6011C19.3082 19.894 18.8334 19.894 18.5405 19.6011L18.1476 19.2083C17.8547 18.9154 17.8547 18.4405 18.1476 18.1476ZM5.85211 18.1479C6.145 18.4408 6.145 18.9157 5.85211 19.2086L5.45927 19.6014C5.16638 19.8943 4.6915 19.8943 4.39861 19.6014C4.10572 19.3085 4.10572 18.8336 4.39861 18.5407L4.79145 18.1479C5.08434 17.855 5.55921 17.855 5.85211 18.1479ZM12 20.25C12.4142 20.25 12.75 20.5858 12.75 21V22C12.75 22.4142 12.4142 22.75 12 22.75C11.5858 22.75 11.25 22.4142 11.25 22V21C11.25 20.5858 11.5858 20.25 12 20.25Z" />
+                        </svg>
+                    </x-ui.button>
+                </div>
+
                 <x-ui.sidebar.menu>
                     <x-ui.sidebar.menu-item>
                         <x-ui.sidebar.menu-button tooltip="GitHub"
@@ -162,8 +212,8 @@
             {{-- Top bar --}}
             <header
                 class="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background/95 px-4 backdrop-blur">
-                <x-ui.sidebar.trigger class="-ml-1" />
-                <x-ui.separator orientation="vertical" class="mr-2 h-4" />
+                <x-ui.sidebar.trigger class="-ms-1" />
+                <x-ui.separator orientation="vertical" class="me-2 h-4" />
                 <x-ui.breadcrumb>
                     <x-ui.breadcrumb.list>
                         <x-ui.breadcrumb.item class="hidden md:block">
@@ -178,11 +228,11 @@
                     </x-ui.breadcrumb.list>
                 </x-ui.breadcrumb>
 
-                <div class="ml-auto flex items-center gap-1.5">
+                <div class="ms-auto flex items-center gap-1.5">
                     {{-- Hand this page to an agent: same content, as Markdown. --}}
                     @isset($mdUrl)
-                        <button type="button" data-copy-url="{{ $mdUrl }}"
-                            class="group inline-flex items-center gap-1.5 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">
+                        <x-ui.button variant="outline" size="sm"
+                            data-copy-url="{{ $mdUrl }}" class="group">
                             <svg class="size-3.5" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round"
@@ -196,38 +246,20 @@
                                 page</span>
                             <span
                                 class="hidden group-data-[copied]:inline">Copied!</span>
-                        </button>
-                        <a href="{{ $mdUrl }}" target="_blank"
-                            rel="noopener noreferrer" title="View as Markdown"
-                            class="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">
+                        </x-ui.button>
+                        <x-ui.button variant="outline" size="sm"
+                            :href="$mdUrl" target="_blank"
+                            rel="noopener noreferrer" title="View as Markdown">
                             .md
-                        </a>
+                        </x-ui.button>
                     @endisset
 
-                    <button type="button" data-theme-toggle
-                        title="Toggle theme" aria-label="Toggle theme"
-                        class="inline-flex size-7 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">
-                        <svg class="size-4 dark:hidden" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round"
-                            aria-hidden="true">
-                            <path
-                                d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                        </svg>
-                        <svg class="hidden size-4 dark:block" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round"
-                            aria-hidden="true">
-                            <circle cx="12" cy="12" r="4" />
-                            <path
-                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-                        </svg>
-                    </button>
                 </div>
             </header>
 
             {{-- Page content --}}
-            <div class="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
+            <div id="content" tabindex="-1"
+                class="mx-auto w-full max-w-5xl flex-1 px-6 py-10 outline-none">
                 {{ $slot }}
             </div>
 

@@ -13,6 +13,6 @@
   ],
   "tailwind": {
     "cssVars": ["--primary", "--primary-foreground", "--radius"],
-    "notes": "Pure CSS (hover plus focus-within), no JavaScript at all. Wrap the trigger in the slot; pass `text` and optional `side` (top|bottom|left|right)."
+    "notes": "Pure CSS (hover plus focus-within), no JavaScript at all. Wrap the trigger in the slot; pass `text` and optional `side` (top|bottom|start|end, or a physical left|right). start and end follow dir=\"rtl\"."
   }
 }

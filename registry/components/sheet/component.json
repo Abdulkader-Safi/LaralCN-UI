@@ -13,6 +13,6 @@
     ],
     "tailwind": {
         "cssVars": ["--background", "--border", "--muted-foreground", "--ring"],
-        "notes": "Built on the native <dialog> element (top layer, focus trap, Esc to close) plus a small inline <script>; no JS dependencies. The `trigger` slot opens the sheet; set `side` to top|right|bottom|left (default right). Optional `title`, `description` props and a `footer` slot."
+        "notes": "Built on the native <dialog> element (top layer, focus trap, Esc to close) plus a small inline <script>; no JS dependencies. The `trigger` slot opens the sheet; set `side` to start|end|top|bottom (default end; start and end follow dir=\"rtl\"), or left|right to pin a physical side. Optional `title`, `description` props and a `footer` slot."
     }
 }

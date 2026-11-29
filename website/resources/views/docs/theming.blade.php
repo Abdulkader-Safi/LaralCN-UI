@@ -1,6 +1,7 @@
 <x-layouts.app :all="$all" title="Theming" :md-url="route('docs.theming.md')">
     <div class="mb-8">
-        <h1 class="text-3xl font-bold tracking-tight">Theming</h1>
+        <p class="text-sm text-muted-foreground">Guide</p>
+        <h1 class="mt-1 text-3xl font-bold tracking-tight">Theming</h1>
         <p class="mt-2 max-w-2xl text-muted-foreground">
             Every component reads its colors, radius, and spacing from CSS
             variables. <code>php artisan ui:init</code> injects this block for
@@ -30,6 +31,22 @@
         <div class="mt-3">
             <x-code-block :code="'document.documentElement.classList.toggle(\'dark\');'" language="js" />
         </div>
+    </section>
+
+    <section class="mb-10">
+        <h2 class="mb-2 text-xl font-semibold tracking-tight">Right to left</h2>
+        <p class="max-w-2xl text-sm text-muted-foreground">
+            Components use logical utilities (<code>ms-*</code>,
+            <code>ps-*</code>, <code>start-*</code>, <code>text-start</code>),
+            so they mirror under <code>dir="rtl"</code> with no extra setup.
+            Put <code>dir="rtl"</code> and <code>lang="ar"</code> on your
+            <code>&lt;html&gt;</code> tag. Sheet, sidebar, tooltip and
+            hover-card take <code>side="start"</code> or
+            <code>side="end"</code>, which follow the direction, while
+            <code>left</code> and <code>right</code> still pin a physical side.
+            Use the switch at the bottom of the sidebar to see any page on this
+            site right to left.
+        </p>
     </section>
 
     <section>

@@ -14,7 +14,7 @@
     {{ $attributes->except('class')->merge(['class' => $classes]) }}>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2" stroke-linecap="round"
-        stroke-linejoin="round" class="size-4" aria-hidden="true">
+        stroke-linejoin="round" class="size-4 rtl:rotate-180" aria-hidden="true">
         <path d="m15 18-6-6 6-6" />
     </svg>
     <span class="hidden sm:block">{{ $slot->isNotEmpty() ? $slot : $label }}</span>

@@ -11,7 +11,9 @@
     $remaining = round(100 - ($current / $ceiling) * 100, 2);
 
     $classes = \TailwindMerge\Laravel\Facades\TailwindMerge::merge(
-        'relative h-2 w-full overflow-hidden rounded-full bg-primary/20',
+        // rtl:-scale-x-100 mirrors the track so the fill grows from the
+        // right; the inline translateX below stays the same either way.
+        'relative h-2 w-full overflow-hidden rounded-full bg-primary/20 rtl:-scale-x-100',
         $attributes->get('class'),
     );
 @endphp

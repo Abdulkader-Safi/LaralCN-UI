@@ -11,7 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Global and first, so the language prefix is gone before routing.
+        $middleware->prepend(\App\Http\Middleware\LocalePrefix::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

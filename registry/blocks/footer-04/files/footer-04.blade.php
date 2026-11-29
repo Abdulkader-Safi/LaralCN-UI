@@ -125,7 +125,7 @@
 
                 {{-- Links + socials --}}
                 <div
-                    class="flex flex-col justify-between gap-10 lg:items-end lg:text-right">
+                    class="flex flex-col justify-between gap-10 lg:items-end lg:text-end">
                     <div class="grid grid-cols-2 gap-8">
                         @foreach ($columns as $column)
                             <ul class="flex flex-col gap-2">

@@ -55,7 +55,7 @@ Legend: ✅ have it · ⚠️ partial / different flavor · ❌ not yet
 | 42  | Scroll Area      | ✅       | `scroll-area`   | Themed scrollbar on a native scroll container                            |
 | 43  | Select           | ⚠️       | `select`        | We ship the **native** select, not the Radix popover/combobox select     |
 | 44  | Separator        | ✅       | `separator`     |                                                                          |
-| 45  | Sheet            | ✅       | `sheet`         | Native `<dialog>`; `side=top\|right\|bottom\|left`, no JS deps          |
+| 45  | Sheet            | ✅       | `sheet`         | Native `<dialog>`; `side=start\|end\|top\|bottom` (RTL-aware), no deps |
 | 46  | Sidebar          | ✅       | `sidebar`       | 22-part compound: icon-collapse, mobile off-canvas, cookie + Ctrl/Cmd-B  |
 | 47  | Skeleton         | ✅       | `skeleton`      | Loading placeholder                                                      |
 | 48  | Slider           | ✅       | `slider`        | Native `<input type=range>`, submits with the form                       |

@@ -8,6 +8,9 @@
         'bottom' => 'top-full mt-2 left-1/2 -translate-x-1/2',
         'left' => 'right-full mr-2 top-1/2 -translate-y-1/2',
         'right' => 'left-full ml-2 top-1/2 -translate-y-1/2',
+        // start and end follow the document direction; left and right don't.
+        'start' => 'end-full me-2 top-1/2 -translate-y-1/2',
+        'end' => 'start-full ms-2 top-1/2 -translate-y-1/2',
         default => 'bottom-full mb-2 left-1/2 -translate-x-1/2',
     };
 

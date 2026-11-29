@@ -28,7 +28,7 @@ class LandingTest extends TestCase
         $response = $this->get('/getting-started');
 
         $response->assertStatus(200);
-        $response->assertSee('Getting Started');
+        $response->assertSee('Getting started');
         $response->assertSee('composer require --dev safi/laralcn-ui');
         $response->assertSee('php artisan ui:add button');
     }

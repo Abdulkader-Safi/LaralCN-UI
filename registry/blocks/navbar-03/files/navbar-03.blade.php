@@ -239,7 +239,7 @@
 
         {{-- Mobile menu --}}
         <div class="lg:hidden">
-            <x-ui.sheet side="right">
+            <x-ui.sheet side="end">
                 <x-slot:trigger>
                     <button type="button" aria-label="Open menu"
                         class="inline-flex size-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">
@@ -277,7 +277,7 @@
                         </x-ui.collapsible.trigger>
 
                         <x-ui.collapsible.content
-                            class="ml-3 flex-col gap-1 border-l border-border pl-3 group-data-[state=open]/collapsible:flex">
+                            class="ms-3 flex-col gap-1 border-s border-border ps-3 group-data-[state=open]/collapsible:flex">
                             @foreach ($groups as $group)
                                 @foreach ($group['items'] ?? [] as $item)
                                     <a href="{{ $item['href'] ?? '#' }}"

@@ -17,8 +17,8 @@
             </p>
         </div>
         <a href="{{ $previewUrl }}" target="_blank" rel="noopener noreferrer"
-            class="inline-flex h-9 shrink-0 items-center rounded-md border border-border px-4 text-sm font-medium hover:bg-accent hover:text-accent-foreground">
-            Open full screen &rarr;
+            class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-border px-4 text-sm font-medium hover:bg-accent hover:text-accent-foreground">
+            Open full screen <span class="inline-block rtl:-scale-x-100" aria-hidden="true">&rarr;</span>
         </a>
     </div>
 

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}"
+    dir="{{ config('docs.locales.' . app()->getLocale() . '.dir', 'ltr') }}">
 
 <head>
     <meta charset="utf-8">
@@ -7,6 +8,7 @@
     <title>{{ $title }} — LaralCN-UI Blocks</title>
     <meta name="description"
         content="{{ $title }} block built from LaralCN-UI components.">
+    @include('partials.prefs')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 

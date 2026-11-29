@@ -13,6 +13,6 @@
   ],
   "tailwind": {
     "cssVars": ["--popover", "--popover-foreground", "--border"],
-    "notes": "CSS only, no JavaScript: opens on hover and on keyboard focus. Put the trigger in the `trigger` slot and the card body in the default slot. Sides: top, bottom, left, right."
+    "notes": "CSS only, no JavaScript: opens on hover and on keyboard focus. Put the trigger in the `trigger` slot and the card body in the default slot. Sides: top, bottom, start and end (which follow dir=\"rtl\"), or a physical left and right."
   }
 }

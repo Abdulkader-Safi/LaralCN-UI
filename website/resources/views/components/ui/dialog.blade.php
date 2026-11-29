@@ -36,7 +36,7 @@
 
     <div class="{{ $panel }}">
         @if ($title || $description)
-            <div class="flex flex-col gap-2 text-center sm:text-left">
+            <div class="flex flex-col gap-2 text-center sm:text-start">
                 @if ($title)
                     <h2 id="{{ $id }}-title"
                         class="text-lg font-semibold leading-none">
@@ -61,7 +61,7 @@
         @endisset
 
         <button type="button" data-ui-dialog-close
-            class="absolute right-4 top-4 rounded-xs opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
+            class="absolute end-4 top-4 rounded-xs opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
             aria-label="Close">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -89,7 +89,14 @@
                 // The top layer does not rescue a display:none ancestor, so if
                 // the trigger sits inside a responsive wrapper, move the dialog
                 // out to the body before showing it.
-                if (dialog.parentElement !== document.body) document.body.appendChild(dialog);
+                if (dialog.parentElement !== document.body) {
+                    // Keep the direction and language it had in place, so a
+                    // dir="rtl" section still opens a right-to-left dialog.
+                    if (!dialog.dir) dialog.dir = getComputedStyle(dialog.parentElement).direction;
+                    var lang = dialog.parentElement.closest('[lang]');
+                    if (!dialog.lang && lang) dialog.lang = lang.lang;
+                    document.body.appendChild(dialog);
+                }
 
                 dialog.showModal();
                 document.documentElement.style.overflow = 'hidden';

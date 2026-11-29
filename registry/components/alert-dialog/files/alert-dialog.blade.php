@@ -42,7 +42,7 @@
 
     <div class="{{ $panel }}">
         @if ($title || $description)
-            <div class="flex flex-col gap-2 text-center sm:text-left">
+            <div class="flex flex-col gap-2 text-center sm:text-start">
                 @if ($title)
                     <h2 id="{{ $id }}-title"
                         class="text-lg font-semibold leading-none">
@@ -83,7 +83,14 @@
                 // The top layer does not rescue a display:none ancestor, so if
                 // the trigger sits inside a responsive wrapper, move the dialog
                 // out to the body before showing it.
-                if (dialog.parentElement !== document.body) document.body.appendChild(dialog);
+                if (dialog.parentElement !== document.body) {
+                    // Keep the direction and language it had in place, so a
+                    // dir="rtl" section still opens a right-to-left dialog.
+                    if (!dialog.dir) dialog.dir = getComputedStyle(dialog.parentElement).direction;
+                    var lang = dialog.parentElement.closest('[lang]');
+                    if (!dialog.lang && lang) dialog.lang = lang.lang;
+                    document.body.appendChild(dialog);
+                }
 
                 dialog.showModal();
                 document.documentElement.style.overflow = 'hidden';

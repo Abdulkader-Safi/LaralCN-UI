@@ -51,17 +51,43 @@ document.addEventListener('keydown', (event) => {
     if (!tab) return;
 
     const tabs = [...tab.closest('[role=tablist]').querySelectorAll('[data-site-tab]')];
-    const step = event.key === 'ArrowRight' ? 1 : -1;
+    // Under dir="rtl" the strip runs right to left, so ArrowLeft is "next".
+    const forward = getComputedStyle(tab).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+    const step = event.key === forward ? 1 : -1;
     const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
     next.focus();
     next.click();
 });
 
-// Dark-mode switch in the header.
+// Theme, set from the sidebar and remembered across pages. The inline script in
+// partials/prefs applies the saved value before first paint; this keeps it in
+// sync afterwards, block preview iframes included.
+const remember = (key, value) => {
+    try {
+        localStorage.setItem(key, value);
+    } catch {
+        // Storage blocked: the choice still applies to this page.
+    }
+};
+
+const eachRoot = (fn) => {
+    fn(document.documentElement);
+    document.querySelectorAll('iframe').forEach((frame) => {
+        try {
+            fn(frame.contentDocument.documentElement);
+        } catch {
+            // Cross-origin frame: leave it alone.
+        }
+    });
+};
+
 document.addEventListener('click', (event) => {
     if (!event.target.closest('[data-theme-toggle]')) return;
-    document.documentElement.classList.toggle('dark');
+    const dark = !document.documentElement.classList.contains('dark');
+    eachRoot((root) => root.classList.toggle('dark', dark));
+    remember('theme', dark ? 'dark' : 'light');
 });
+
 
 // Block previews render an iframe at a desktop viewport, then scale it down so
 // the block's desktop layout still fits the narrower content column. Blocks
@@ -93,7 +119,8 @@ const fitPreview = (box) => {
     frame.style.width = `${width}px`;
     frame.style.height = `${height}px`;
     frame.style.transform = `scale(${scale})`;
-    frame.style.transformOrigin = 'top left';
+    // The frame overflows toward the inline end, so scale from the start edge.
+    frame.style.transformOrigin = getComputedStyle(box).direction === 'rtl' ? 'top right' : 'top left';
     box.style.height = `${height * scale}px`;
 };
 

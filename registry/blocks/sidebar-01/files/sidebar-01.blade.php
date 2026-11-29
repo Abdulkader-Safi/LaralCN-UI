@@ -1,7 +1,7 @@
 <div class="group/demo" data-ui-theme-demo>
     <x-ui.sidebar.provider>
         {{-- Sidebar --}}
-        <x-ui.sidebar side="left" collapsible="icon">
+        <x-ui.sidebar side="start" collapsible="icon">
             {{-- Header: workspace switcher --}}
             <x-ui.sidebar.header>
                 <x-ui.sidebar.menu>
@@ -26,7 +26,7 @@
                                         </svg>
                                     </div>
                                     <div
-                                        class="grid flex-1 text-left text-sm leading-tight">
+                                        class="grid flex-1 text-start text-sm leading-tight">
                                         <span class="truncate font-medium">Acme
                                             Inc</span>
                                         <span
@@ -37,7 +37,7 @@
                                         stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round"
                                         stroke-linejoin="round"
-                                        class="ml-auto size-4">
+                                        class="ms-auto size-4">
                                         <path d="m7 15 5 5 5-5" />
                                         <path d="m7 9 5-5 5 5" />
                                     </svg>
@@ -123,7 +123,7 @@
                                         stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round"
                                         stroke-linejoin="round"
-                                        class="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90">
+                                        class="ms-auto transition-transform duration-200 rtl:rotate-180 group-data-[state=open]/collapsible:rotate-90">
                                         <path d="m9 18 6-6-6-6" />
                                     </svg>
                                 </x-ui.sidebar.menu-button>
@@ -193,7 +193,7 @@
                                     <x-ui.avatar class="size-8 rounded-lg"
                                         fallback="CN" />
                                     <div
-                                        class="grid flex-1 text-left text-sm leading-tight">
+                                        class="grid flex-1 text-start text-sm leading-tight">
                                         <span
                                             class="truncate font-medium">shadcn</span>
                                         <span
@@ -204,7 +204,7 @@
                                         stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round"
                                         stroke-linejoin="round"
-                                        class="ml-auto size-4">
+                                        class="ms-auto size-4">
                                         <path d="m7 15 5 5 5-5" />
                                         <path d="m7 9 5-5 5 5" />
                                     </svg>
@@ -233,8 +233,8 @@
         <x-ui.sidebar.inset>
             <header
                 class="flex h-16 shrink-0 items-center gap-2 border-b border-border px-4">
-                <x-ui.sidebar.trigger class="-ml-1" />
-                <x-ui.separator orientation="vertical" class="mr-2 h-4" />
+                <x-ui.sidebar.trigger class="-ms-1" />
+                <x-ui.separator orientation="vertical" class="me-2 h-4" />
                 <x-ui.breadcrumb>
                     <x-ui.breadcrumb.list>
                         <x-ui.breadcrumb.item class="hidden md:block">
@@ -250,7 +250,7 @@
                 </x-ui.breadcrumb>
 
                 <button type="button" data-ui-theme-toggle
-                    class="ml-auto rounded-md border border-border px-2 py-1 text-xs">
+                    class="ms-auto rounded-md border border-border px-2 py-1 text-xs">
                     <span class="group-[.dark]/demo:hidden">Dark</span>
                     <span class="hidden group-[.dark]/demo:inline">Light</span>
                 </button>
