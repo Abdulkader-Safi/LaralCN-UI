@@ -37,3 +37,11 @@ The paradox is the point: analytical language pressed into the service of someth
 ## The test
 
 Cover any single element. If the composition collapses, the element was load-bearing and the rest was scaffolding. Cover it again. If nothing changes, the element was never earning its place. The finished work sits between these two failures: every part sovereign, every part necessary, nothing added to fill a space, nothing left that has not been argued for.
+
+---
+
+## Plate II: the house tones
+
+The second plate keeps every rule above and changes the substrate. Plate I was printed on warm paper; Plate II is printed in the colours of the house it describes. The ground is the neutral near-black the documentation sits on in dark mode, the inks are its own foreground, muted and border steps, and the warmth is gone. Nothing is tinted. The single accent is the one saturated tone the house already owns, the blue of its mark, and it is still spent exactly three times.
+
+The type changes with it. The wordmark is set in the face the house speaks in, and the labels in a plain mono, so the plate reads as a page torn from the documentation itself, slowed down and catalogued. A larger population means a denser field, which raises the bar for the intervals: forty-one specimens must sit as calmly as twenty-five did, every one drawn to the same box, the same weights and the same three inks, with painstaking attention given to the new ones so no viewer can tell which specimens arrived later.

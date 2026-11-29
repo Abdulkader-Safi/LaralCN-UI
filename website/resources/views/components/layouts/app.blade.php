@@ -12,20 +12,7 @@
     <title>{{ $title ?? 'LaralCN-UI' }}, LaralCN-UI</title>
     <meta name="description" content="{{ $tagline }}">
 
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="LaralCN-UI">
-    <meta property="og:title" content="{{ $title ?? 'LaralCN-UI' }}, LaralCN-UI">
-    <meta property="og:description" content="{{ $tagline }}">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ url('og-image.png') }}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt"
-        content="Plate I: the 35 LaralCN-UI components drawn as specimens.">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $title ?? 'LaralCN-UI' }}, LaralCN-UI">
-    <meta name="twitter:description" content="{{ $tagline }}">
-    <meta name="twitter:image" content="{{ url('og-image.png') }}">
+    @include('partials.og', ['ogTitle' => ($title ?? 'LaralCN-UI') . ', LaralCN-UI', 'ogDescription' => $tagline])
 
     @include('partials.prefs')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
