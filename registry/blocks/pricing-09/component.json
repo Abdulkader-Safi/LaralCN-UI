@@ -1,0 +1,23 @@
+{
+  "name": "pricing-09",
+  "type": "block",
+  "description": "Monthly/yearly switch (tabs) over two centred pricing cards, each with a price, a checked feature list and a full-width button.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": [
+      "button",
+      "card",
+      "tabs"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-09.blade.php",
+      "source": "files/pricing-09.blade.php"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "pricing-05",
+  "type": "block",
+  "description": "Split layout: key features with icons on one side, a single plan card with price, a two-column feature list and a button on the other.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": [
+      "button",
+      "card",
+      "separator"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-05.blade.php",
+      "source": "files/pricing-05.blade.php"
+    }
+  ]
+}

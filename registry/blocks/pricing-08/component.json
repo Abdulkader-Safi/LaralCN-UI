@@ -1,0 +1,23 @@
+{
+  "name": "pricing-08",
+  "type": "block",
+  "description": "Four-plan comparison table with a monthly/yearly switch (tabs): bordered plan headers, then feature rows grouped by category.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": [
+      "button",
+      "table",
+      "tabs"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-08.blade.php",
+      "source": "files/pricing-08.blade.php"
+    }
+  ]
+}

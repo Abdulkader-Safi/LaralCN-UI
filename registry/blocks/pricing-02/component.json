@@ -1,0 +1,22 @@
+{
+  "name": "pricing-02",
+  "type": "block",
+  "description": "Two-plan comparison table: plan headers with price and button, then feature rows grouped by category with checks or values in bordered cells.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": [
+      "button",
+      "table"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-02.blade.php",
+      "source": "files/pricing-02.blade.php"
+    }
+  ]
+}

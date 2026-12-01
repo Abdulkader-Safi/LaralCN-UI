@@ -4,7 +4,7 @@ Comparison of every component listed at [ui.shadcn.com/docs/components](https://
 against what LaralCN-UI currently ships in `registry/components/`.
 
 **Coverage: 39 / 59 shadcn entries.** (Several shadcn "entries" are guides/providers,
-not real components — see notes.) Plus 60 **blocks** assembled from these components —
+not real components — see notes.) Plus 78 **blocks** assembled from these components —
 see [`/blocks`](./website) on the site.
 
 Legend: ✅ have it · ⚠️ partial / different flavor · ❌ not yet
@@ -82,7 +82,7 @@ Legend: ✅ have it · ⚠️ partial / different flavor · ❌ not yet
 
 `file-upload` and `stepper` have no shadcn counterpart, so they are not in the table above.
 
-## Blocks (60)
+## Blocks (78)
 
 - **`sidebar-01`** — application shell with workspace switcher, nav groups, and a
   user footer. Ctrl/Cmd-B toggles it.
@@ -103,6 +103,7 @@ Legend: ✅ have it · ⚠️ partial / different flavor · ❌ not yet
 - **Gallery** (`gallery-01` to `gallery-17`): image grids from one large image up to 4x2, a masonry layout, and sliders built on `carousel` with arrows and dots.
 - **Contact** (`contact-01` to `contact-18`): contact forms built from the form components, contact details with `mailto:` and `tel:` links, map placeholders with an optional embed, and office locations.
 - **FAQ** (`faq-01` to `faq-10`): accordions on the `accordion` component, open lists and two-column layouts, with an optional "Still have questions?" prompt and FAQPage JSON-LD.
+- **Pricing** (`pricing-01` to `pricing-18`): plan cards and comparison tables, several with a monthly/yearly switch on the `tabs` component.
 
 Every navbar collapses into a slide-in sheet on mobile, and every footer stacks to a
 single column. All of their content (brand, links, columns, socials, actions, legal

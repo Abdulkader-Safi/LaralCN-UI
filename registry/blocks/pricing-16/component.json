@@ -1,0 +1,17 @@
+{
+  "name": "pricing-16",
+  "type": "block",
+  "description": "Feature comparison table with bordered plan columns, grouped feature rows and Monthly / Yearly tabs.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": ["button", "table", "tabs"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-16.blade.php",
+      "source": "files/pricing-16.blade.php"
+    }
+  ]
+}
