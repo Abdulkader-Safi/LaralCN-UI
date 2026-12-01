@@ -1,0 +1,17 @@
+{
+  "name": "contact-16",
+  "type": "block",
+  "description": "Centred locations section: two office cards, each with a map, city, address and a directions link.",
+  "category": "Contact",
+  "dependencies": {
+    "components": ["button"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/contact-16.blade.php",
+      "source": "files/contact-16.blade.php"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "contact-12",
+  "type": "block",
+  "description": "Heading and intro beside a compact email, phone and office list, with a full-width map underneath.",
+  "category": "Contact",
+  "dependencies": {
+    "components": [],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/contact-12.blade.php",
+      "source": "files/contact-12.blade.php"
+    }
+  ]
+}

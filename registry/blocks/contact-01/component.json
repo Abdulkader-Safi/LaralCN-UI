@@ -1,0 +1,25 @@
+{
+    "name": "contact-01",
+    "type": "block",
+    "description": "Centred contact form: tagline, heading and intro above name, email and message fields, a terms checkbox and a submit button.",
+    "category": "Contact",
+    "dependencies": {
+        "components": [
+            "button",
+            "checkbox",
+            "input",
+            "label",
+            "textarea"
+        ],
+        "js": [],
+        "composer": [
+            "gehrisandro/tailwind-merge-laravel"
+        ]
+    },
+    "files": [
+        {
+            "path": "blocks/contact-01.blade.php",
+            "source": "files/contact-01.blade.php"
+        }
+    ]
+}

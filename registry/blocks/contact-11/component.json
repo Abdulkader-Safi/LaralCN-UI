@@ -1,0 +1,17 @@
+{
+  "name": "contact-11",
+  "type": "block",
+  "description": "Email, phone and office details stacked beside a large map, with an optional map embed and a directions link.",
+  "category": "Contact",
+  "dependencies": {
+    "components": ["button"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/contact-11.blade.php",
+      "source": "files/contact-11.blade.php"
+    }
+  ]
+}

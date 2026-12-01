@@ -1,0 +1,27 @@
+{
+    "name": "contact-04",
+    "type": "block",
+    "description": "Start-aligned long contact form: name, email and phone fields, a topic select, a radio group, a message and a terms checkbox.",
+    "category": "Contact",
+    "dependencies": {
+        "components": [
+            "button",
+            "checkbox",
+            "input",
+            "label",
+            "radio",
+            "select",
+            "textarea"
+        ],
+        "js": [],
+        "composer": [
+            "gehrisandro/tailwind-merge-laravel"
+        ]
+    },
+    "files": [
+        {
+            "path": "blocks/contact-04.blade.php",
+            "source": "files/contact-04.blade.php"
+        }
+    ]
+}

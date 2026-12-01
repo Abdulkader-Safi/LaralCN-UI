@@ -1,0 +1,17 @@
+{
+  "name": "contact-18",
+  "type": "block",
+  "description": "Locations list beside a map: pick an office from the list and its map shows next to it. CSS only, no script.",
+  "category": "Contact",
+  "dependencies": {
+    "components": ["radio"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/contact-18.blade.php",
+      "source": "files/contact-18.blade.php"
+    }
+  ]
+}
