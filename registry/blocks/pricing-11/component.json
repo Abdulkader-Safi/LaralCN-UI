@@ -1,0 +1,17 @@
+{
+  "name": "pricing-11",
+  "type": "block",
+  "description": "Centred heading and Monthly / Yearly tabs over two plan cards: name, price, button, then a feature list.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": ["button", "card", "separator", "tabs"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-11.blade.php",
+      "source": "files/pricing-11.blade.php"
+    }
+  ]
+}

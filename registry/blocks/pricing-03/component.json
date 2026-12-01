@@ -1,0 +1,23 @@
+{
+  "name": "pricing-03",
+  "type": "block",
+  "description": "Four left-aligned pricing cards with an icon, price, yearly note, an 'Includes' feature list under a divider and a button.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": [
+      "button",
+      "card",
+      "separator"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-03.blade.php",
+      "source": "files/pricing-03.blade.php"
+    }
+  ]
+}

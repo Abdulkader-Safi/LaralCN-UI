@@ -1,0 +1,17 @@
+{
+  "name": "pricing-13",
+  "type": "block",
+  "description": "Centred heading over three centred plan cards: name, price, yearly note, feature list and a button.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": ["button", "card"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-13.blade.php",
+      "source": "files/pricing-13.blade.php"
+    }
+  ]
+}

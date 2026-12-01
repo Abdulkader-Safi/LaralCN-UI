@@ -1,0 +1,22 @@
+{
+  "name": "pricing-01",
+  "type": "block",
+  "description": "Four pricing cards in a row: plan name, monthly price, yearly note, a checked feature list and a full-width button.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": [
+      "button",
+      "card"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-01.blade.php",
+      "source": "files/pricing-01.blade.php"
+    }
+  ]
+}

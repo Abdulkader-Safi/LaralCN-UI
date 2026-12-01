@@ -1,0 +1,17 @@
+{
+  "name": "pricing-14",
+  "type": "block",
+  "description": "Three plan cards with icon, price and feature list, plus Monthly / Yearly tabs beside a left-aligned heading.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": ["button", "card", "separator", "tabs"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-14.blade.php",
+      "source": "files/pricing-14.blade.php"
+    }
+  ]
+}

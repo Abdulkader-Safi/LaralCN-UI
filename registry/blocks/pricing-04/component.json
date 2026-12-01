@@ -1,0 +1,22 @@
+{
+  "name": "pricing-04",
+  "type": "block",
+  "description": "Borderless two-plan comparison table with centred plan headers, feature rows grouped by category and buttons above and below.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": [
+      "button",
+      "table"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-04.blade.php",
+      "source": "files/pricing-04.blade.php"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "pricing-15",
+  "type": "block",
+  "description": "Four centred plan cards (free to enterprise) with price, yearly note, feature list and a button.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": ["button", "card"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-15.blade.php",
+      "source": "files/pricing-15.blade.php"
+    }
+  ]
+}

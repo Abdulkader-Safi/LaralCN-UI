@@ -1497,6 +1497,310 @@
             }
         },
         {
+            "name": "pricing-01",
+            "type": "block",
+            "description": "Four pricing cards in a row: plan name, monthly price, yearly note, a checked feature list and a full-width button.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "card"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-02",
+            "type": "block",
+            "description": "Two-plan comparison table: plan headers with price and button, then feature rows grouped by category with checks or values in bordered cells.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "table"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-03",
+            "type": "block",
+            "description": "Four left-aligned pricing cards with an icon, price, yearly note, an 'Includes' feature list under a divider and a button.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "card",
+                    "separator"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-04",
+            "type": "block",
+            "description": "Borderless two-plan comparison table with centred plan headers, feature rows grouped by category and buttons above and below.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "table"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-05",
+            "type": "block",
+            "description": "Split layout: key features with icons on one side, a single plan card with price, a two-column feature list and a button on the other.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "card",
+                    "separator"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-06",
+            "type": "block",
+            "description": "Borderless four-plan comparison table with centred plan headers, feature rows grouped by category and a row of buttons at the end.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "table"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-07",
+            "type": "block",
+            "description": "Two pricing cards: plan name and description, price and yearly note, a button, then a checked feature list below a divider.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "card",
+                    "separator"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-08",
+            "type": "block",
+            "description": "Four-plan comparison table with a monthly/yearly switch (tabs): bordered plan headers, then feature rows grouped by category.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "table",
+                    "tabs"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-09",
+            "type": "block",
+            "description": "Monthly/yearly switch (tabs) over two centred pricing cards, each with a price, a checked feature list and a full-width button.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "card",
+                    "tabs"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-10",
+            "type": "block",
+            "description": "Two plan cards with icon, price and a two-column feature list, plus Monthly / Yearly tabs beside a left-aligned heading.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "card",
+                    "separator",
+                    "tabs"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-11",
+            "type": "block",
+            "description": "Centred heading and Monthly / Yearly tabs over two plan cards: name, price, button, then a feature list.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "card",
+                    "separator",
+                    "tabs"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-12",
+            "type": "block",
+            "description": "Three plan cards with icon, price, yearly note and an included-features list, under a left-aligned heading.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "card",
+                    "separator"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-13",
+            "type": "block",
+            "description": "Centred heading over three centred plan cards: name, price, yearly note, feature list and a button.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "card"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-14",
+            "type": "block",
+            "description": "Three plan cards with icon, price and feature list, plus Monthly / Yearly tabs beside a left-aligned heading.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "card",
+                    "separator",
+                    "tabs"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-15",
+            "type": "block",
+            "description": "Four centred plan cards (free to enterprise) with price, yearly note, feature list and a button.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "card"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-16",
+            "type": "block",
+            "description": "Feature comparison table with bordered plan columns, grouped feature rows and Monthly / Yearly tabs.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "table",
+                    "tabs"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-17",
+            "type": "block",
+            "description": "Borderless feature comparison table with centred plan headers, grouped rows, repeated buttons and Monthly / Yearly tabs.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "table",
+                    "tabs"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "pricing-18",
+            "type": "block",
+            "description": "Four plan cards (name, price, button, features) with Monthly / Yearly tabs beside a left-aligned heading.",
+            "category": "Pricing",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "card",
+                    "separator",
+                    "tabs"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
             "name": "sidebar-01",
             "type": "block",
             "description": "Collapsible sidebar shell with workspace switcher, nav groups, and user footer. Ctrl/Cmd-B toggles it.",

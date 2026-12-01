@@ -1,0 +1,23 @@
+{
+  "name": "pricing-07",
+  "type": "block",
+  "description": "Two pricing cards: plan name and description, price and yearly note, a button, then a checked feature list below a divider.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": [
+      "button",
+      "card",
+      "separator"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-07.blade.php",
+      "source": "files/pricing-07.blade.php"
+    }
+  ]
+}

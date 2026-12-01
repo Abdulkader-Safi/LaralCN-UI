@@ -1,0 +1,17 @@
+{
+  "name": "pricing-12",
+  "type": "block",
+  "description": "Three plan cards with icon, price, yearly note and an included-features list, under a left-aligned heading.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": ["button", "card", "separator"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-12.blade.php",
+      "source": "files/pricing-12.blade.php"
+    }
+  ]
+}

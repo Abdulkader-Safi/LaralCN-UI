@@ -1,0 +1,17 @@
+{
+  "name": "pricing-17",
+  "type": "block",
+  "description": "Borderless feature comparison table with centred plan headers, grouped rows, repeated buttons and Monthly / Yearly tabs.",
+  "category": "Pricing",
+  "dependencies": {
+    "components": ["button", "table", "tabs"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-17.blade.php",
+      "source": "files/pricing-17.blade.php"
+    }
+  ]
+}
