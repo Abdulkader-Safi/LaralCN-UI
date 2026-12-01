@@ -68,7 +68,7 @@ final class Registry
     {
         // Fixed display order, alphabetical would put Footer first. Categories
         // not listed here fall to the end.
-        $order = ["Navbar", "Application Shell", "Footer"];
+        $order = ["Navbar", "Application Shell", "Gallery", "Contact", "FAQ", "Footer"];
 
         return $this->blocks()
             ->groupBy("category")

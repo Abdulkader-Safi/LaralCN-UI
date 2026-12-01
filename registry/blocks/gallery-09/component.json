@@ -1,0 +1,21 @@
+{
+  "name": "gallery-09",
+  "type": "block",
+  "description": "Masonry image gallery with a centred heading and description: square and wide images flow into three columns, one on mobile.",
+  "category": "Gallery",
+  "dependencies": {
+    "components": [
+      "aspect-ratio"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/gallery-09.blade.php",
+      "source": "files/gallery-09.blade.php"
+    }
+  ]
+}

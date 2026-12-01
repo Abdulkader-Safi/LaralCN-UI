@@ -37,6 +37,8 @@
         "Hero",
         "Navbar",
         "Footer",
+        "Gallery",
+        "Contact",
         "FAQ",
         "Pricing",
         "Authentication"

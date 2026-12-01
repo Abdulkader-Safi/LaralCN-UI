@@ -6,7 +6,7 @@
     ['label' =>, 'description' =>, 'href' =>, 'icon' => '<svg ...>'].
     An action is ['label' =>, 'href' =>, 'variant' =>]; give it an href and it
     renders as a link, leave href out and it stays a plain button.
-    Pass :cta-label="null" to drop the footer row inside the panel.
+    Pass :cta-label="false" to drop the footer row inside the panel.
 
     <x-ui.blocks.navbar-05
         brand="Acme"

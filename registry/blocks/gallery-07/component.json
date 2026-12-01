@@ -1,0 +1,19 @@
+{
+  "name": "gallery-07",
+  "type": "block",
+  "description": "Image gallery with a centred heading and description, one tall image on the start side and two wide images stacked beside it.",
+  "category": "Gallery",
+  "dependencies": {
+    "components": [],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/gallery-07.blade.php",
+      "source": "files/gallery-07.blade.php"
+    }
+  ]
+}

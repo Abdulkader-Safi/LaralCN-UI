@@ -1,0 +1,21 @@
+{
+  "name": "gallery-02",
+  "type": "block",
+  "description": "Image gallery with a centred heading and description above two square images side by side, stacked on mobile.",
+  "category": "Gallery",
+  "dependencies": {
+    "components": [
+      "aspect-ratio"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/gallery-02.blade.php",
+      "source": "files/gallery-02.blade.php"
+    }
+  ]
+}

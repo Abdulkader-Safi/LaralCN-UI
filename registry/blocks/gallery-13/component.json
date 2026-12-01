@@ -1,0 +1,17 @@
+{
+  "name": "gallery-13",
+  "type": "block",
+  "description": "Slider with two square images per view and the next one peeking, arrows on the edges and dots below.",
+  "category": "Gallery",
+  "dependencies": {
+    "components": ["button", "carousel"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/gallery-13.blade.php",
+      "source": "files/gallery-13.blade.php"
+    }
+  ]
+}
