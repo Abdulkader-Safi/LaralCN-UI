@@ -1,0 +1,22 @@
+{
+  "name": "faq-08",
+  "type": "block",
+  "description": "Left-aligned FAQ with each question beside its answer in ruled rows, plus a contact prompt underneath.",
+  "category": "FAQ",
+  "dependencies": {
+    "components": [
+      "separator",
+      "button"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/faq-08.blade.php",
+      "source": "files/faq-08.blade.php"
+    }
+  ]
+}

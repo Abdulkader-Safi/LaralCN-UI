@@ -853,6 +853,164 @@
             }
         },
         {
+            "name": "faq-01",
+            "type": "block",
+            "description": "Centred FAQ: title, an accordion of questions and a \"Still have questions?\" contact prompt below.",
+            "category": "FAQ",
+            "dependencies": {
+                "components": [
+                    "accordion",
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "faq-02",
+            "type": "block",
+            "description": "Left-aligned FAQ: title, a full-width accordion of questions and a contact prompt underneath.",
+            "category": "FAQ",
+            "dependencies": {
+                "components": [
+                    "accordion",
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "faq-03",
+            "type": "block",
+            "description": "Two-column FAQ: title, text and a contact button on one side, an accordion of questions on the other.",
+            "category": "FAQ",
+            "dependencies": {
+                "components": [
+                    "accordion",
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "faq-04",
+            "type": "block",
+            "description": "Centred FAQ with each question in its own bordered card, plus a \"Still have questions?\" contact prompt.",
+            "category": "FAQ",
+            "dependencies": {
+                "components": [
+                    "accordion",
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "faq-05",
+            "type": "block",
+            "description": "Two-column FAQ: title, text and a contact button beside questions in bordered accordion cards.",
+            "category": "FAQ",
+            "dependencies": {
+                "components": [
+                    "accordion",
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "faq-06",
+            "type": "block",
+            "description": "Two-column FAQ: title, text and a contact button beside an always-open list of questions and answers.",
+            "category": "FAQ",
+            "dependencies": {
+                "components": [
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "faq-07",
+            "type": "block",
+            "description": "Centred FAQ with the questions split over two accordion columns, plus a \"Still have questions?\" prompt.",
+            "category": "FAQ",
+            "dependencies": {
+                "components": [
+                    "accordion",
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "faq-08",
+            "type": "block",
+            "description": "Left-aligned FAQ with each question beside its answer in ruled rows, plus a contact prompt underneath.",
+            "category": "FAQ",
+            "dependencies": {
+                "components": [
+                    "separator",
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "faq-09",
+            "type": "block",
+            "description": "Centred FAQ with questions in bordered accordion cards over two columns, plus a contact prompt.",
+            "category": "FAQ",
+            "dependencies": {
+                "components": [
+                    "accordion",
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "faq-10",
+            "type": "block",
+            "description": "Left-aligned FAQ with questions and answers always open in a three-column grid, plus a contact prompt.",
+            "category": "FAQ",
+            "dependencies": {
+                "components": [
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
             "name": "footer-01",
             "type": "block",
             "description": "Newsletter footer: signup form beside two link columns and a social 'Follow Us' list, with a legal bar underneath.",

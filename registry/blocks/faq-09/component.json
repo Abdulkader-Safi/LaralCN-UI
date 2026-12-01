@@ -1,0 +1,22 @@
+{
+  "name": "faq-09",
+  "type": "block",
+  "description": "Centred FAQ with questions in bordered accordion cards over two columns, plus a contact prompt.",
+  "category": "FAQ",
+  "dependencies": {
+    "components": [
+      "accordion",
+      "button"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/faq-09.blade.php",
+      "source": "files/faq-09.blade.php"
+    }
+  ]
+}

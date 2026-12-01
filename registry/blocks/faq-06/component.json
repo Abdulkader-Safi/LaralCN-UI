@@ -1,0 +1,21 @@
+{
+  "name": "faq-06",
+  "type": "block",
+  "description": "Two-column FAQ: title, text and a contact button beside an always-open list of questions and answers.",
+  "category": "FAQ",
+  "dependencies": {
+    "components": [
+      "button"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/faq-06.blade.php",
+      "source": "files/faq-06.blade.php"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "faq-04",
+  "type": "block",
+  "description": "Centred FAQ with each question in its own bordered card, plus a \"Still have questions?\" contact prompt.",
+  "category": "FAQ",
+  "dependencies": {
+    "components": [
+      "accordion",
+      "button"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/faq-04.blade.php",
+      "source": "files/faq-04.blade.php"
+    }
+  ]
+}

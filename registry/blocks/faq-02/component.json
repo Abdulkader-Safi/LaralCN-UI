@@ -1,0 +1,22 @@
+{
+  "name": "faq-02",
+  "type": "block",
+  "description": "Left-aligned FAQ: title, a full-width accordion of questions and a contact prompt underneath.",
+  "category": "FAQ",
+  "dependencies": {
+    "components": [
+      "accordion",
+      "button"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/faq-02.blade.php",
+      "source": "files/faq-02.blade.php"
+    }
+  ]
+}
