@@ -14,6 +14,7 @@
 
     @include('partials.og', ['ogTitle' => ($title ?? 'LaralCN-UI') . ', LaralCN-UI', 'ogDescription' => $tagline])
 
+    @include('partials.icons')
     @include('partials.prefs')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script defer src="https://u.abdulkadersafi.com/script.js"
