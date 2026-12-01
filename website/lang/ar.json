@@ -239,5 +239,16 @@
     "Centred locations section: two office cards, each with a photo, city, address and a directions link.": "قسم مواقع في المنتصف: بطاقتان للمكاتب، لكل منهما صورة والمدينة والعنوان ورابط للاتجاهات.",
     "Centred locations section: two office cards, each with a map, city, address and a directions link.": "قسم مواقع في المنتصف: بطاقتان للمكاتب، لكل منهما خريطة والمدينة والعنوان ورابط للاتجاهات.",
     "Locations list beside a photo: pick an office from the list and its photo shows next to it. CSS only, no script.": "قائمة مواقع بجانب صورة: اختر مكتبًا من القائمة فتظهر صورته بجانبها. بلغة CSS فقط، دون أي سكربت.",
-    "Locations list beside a map: pick an office from the list and its map shows next to it. CSS only, no script.": "قائمة مواقع بجانب خريطة: اختر مكتبًا من القائمة فتظهر خريطته بجانبها. بلغة CSS فقط، دون أي سكربت."
+    "Locations list beside a map: pick an office from the list and its map shows next to it. CSS only, no script.": "قائمة مواقع بجانب خريطة: اختر مكتبًا من القائمة فتظهر خريطته بجانبها. بلغة CSS فقط، دون أي سكربت.",
+    "FAQ": "الأسئلة الشائعة",
+    "Centred FAQ: title, an accordion of questions and a \"Still have questions?\" contact prompt below.": "أسئلة شائعة في المنتصف: عنوان، وأكورديون للأسئلة، ودعوة للتواصل \"ألا تزال لديك أسئلة؟\" في الأسفل.",
+    "Left-aligned FAQ: title, a full-width accordion of questions and a contact prompt underneath.": "أسئلة شائعة بمحاذاة البداية: عنوان، وأكورديون أسئلة بعرض كامل، ودعوة للتواصل أسفله.",
+    "Two-column FAQ: title, text and a contact button on one side, an accordion of questions on the other.": "أسئلة شائعة بعمودين: عنوان ونص وزر تواصل في جهة، وأكورديون للأسئلة في الجهة الأخرى.",
+    "Centred FAQ with each question in its own bordered card, plus a \"Still have questions?\" contact prompt.": "أسئلة شائعة في المنتصف، كل سؤال في بطاقة بإطار خاص به، مع دعوة للتواصل \"ألا تزال لديك أسئلة؟\".",
+    "Two-column FAQ: title, text and a contact button beside questions in bordered accordion cards.": "أسئلة شائعة بعمودين: عنوان ونص وزر تواصل بجانب أسئلة في بطاقات أكورديون بإطار.",
+    "Two-column FAQ: title, text and a contact button beside an always-open list of questions and answers.": "أسئلة شائعة بعمودين: عنوان ونص وزر تواصل بجانب قائمة مفتوحة دائمًا من الأسئلة والأجوبة.",
+    "Centred FAQ with the questions split over two accordion columns, plus a \"Still have questions?\" prompt.": "أسئلة شائعة في المنتصف، الأسئلة موزعة على عمودين من الأكورديون، مع دعوة \"ألا تزال لديك أسئلة؟\".",
+    "Left-aligned FAQ with each question beside its answer in ruled rows, plus a contact prompt underneath.": "أسئلة شائعة بمحاذاة البداية، كل سؤال بجانب جوابه في صفوف مفصولة بخطوط، مع دعوة للتواصل أسفلها.",
+    "Centred FAQ with questions in bordered accordion cards over two columns, plus a contact prompt.": "أسئلة شائعة في المنتصف، الأسئلة في بطاقات أكورديون بإطار على عمودين، مع دعوة للتواصل.",
+    "Left-aligned FAQ with questions and answers always open in a three-column grid, plus a contact prompt.": "أسئلة شائعة بمحاذاة البداية، الأسئلة والأجوبة مفتوحة دائمًا في شبكة من ثلاثة أعمدة، مع دعوة للتواصل."
 }

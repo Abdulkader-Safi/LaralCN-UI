@@ -1,0 +1,22 @@
+{
+  "name": "faq-01",
+  "type": "block",
+  "description": "Centred FAQ: title, an accordion of questions and a \"Still have questions?\" contact prompt below.",
+  "category": "FAQ",
+  "dependencies": {
+    "components": [
+      "accordion",
+      "button"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/faq-01.blade.php",
+      "source": "files/faq-01.blade.php"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "faq-03",
+  "type": "block",
+  "description": "Two-column FAQ: title, text and a contact button on one side, an accordion of questions on the other.",
+  "category": "FAQ",
+  "dependencies": {
+    "components": [
+      "accordion",
+      "button"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/faq-03.blade.php",
+      "source": "files/faq-03.blade.php"
+    }
+  ]
+}

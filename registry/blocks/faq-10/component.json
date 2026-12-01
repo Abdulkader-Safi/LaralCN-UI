@@ -1,0 +1,21 @@
+{
+  "name": "faq-10",
+  "type": "block",
+  "description": "Left-aligned FAQ with questions and answers always open in a three-column grid, plus a contact prompt.",
+  "category": "FAQ",
+  "dependencies": {
+    "components": [
+      "button"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/faq-10.blade.php",
+      "source": "files/faq-10.blade.php"
+    }
+  ]
+}
