@@ -1,0 +1,17 @@
+{
+  "name": "gallery-16",
+  "type": "block",
+  "description": "Split slider: heading and description on one side, two square slides per view running off the edge, arrows and dots below.",
+  "category": "Gallery",
+  "dependencies": {
+    "components": ["button", "carousel"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/gallery-16.blade.php",
+      "source": "files/gallery-16.blade.php"
+    }
+  ]
+}

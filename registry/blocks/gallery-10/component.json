@@ -1,0 +1,17 @@
+{
+  "name": "gallery-10",
+  "type": "block",
+  "description": "Full-bleed image slider under a centred heading, with round arrows over the image edges and dots at the bottom.",
+  "category": "Gallery",
+  "dependencies": {
+    "components": ["button", "carousel"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/gallery-10.blade.php",
+      "source": "files/gallery-10.blade.php"
+    }
+  ]
+}

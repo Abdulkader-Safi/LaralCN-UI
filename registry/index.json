@@ -665,6 +665,263 @@
             }
         },
         {
+            "name": "gallery-01",
+            "type": "block",
+            "description": "Image gallery with a centred heading, a short description and one large full-width image.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-02",
+            "type": "block",
+            "description": "Image gallery with a centred heading and description above two square images side by side, stacked on mobile.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "aspect-ratio"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-03",
+            "type": "block",
+            "description": "Image gallery with a centred heading and description above three square images in a row, one column on mobile.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "aspect-ratio"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-04",
+            "type": "block",
+            "description": "Image gallery with a centred heading and description above four square images in a row, a 2x2 grid on mobile.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "aspect-ratio"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-05",
+            "type": "block",
+            "description": "Image gallery with a centred heading and description above six square images in a 3x2 grid, two columns on mobile.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "aspect-ratio"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-06",
+            "type": "block",
+            "description": "Image gallery with a centred heading and description above eight square images in a 4x2 grid, two columns on mobile.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "aspect-ratio"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-07",
+            "type": "block",
+            "description": "Image gallery with a centred heading and description, one tall image on the start side and two wide images stacked beside it.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-08",
+            "type": "block",
+            "description": "Image gallery with a centred heading and description, one large image on the start side and a 2x2 grid of squares beside it.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-09",
+            "type": "block",
+            "description": "Masonry image gallery with a centred heading and description: square and wide images flow into three columns, one on mobile.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "aspect-ratio"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-10",
+            "type": "block",
+            "description": "Full-bleed image slider under a centred heading, with round arrows over the image edges and dots at the bottom.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "carousel"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-11",
+            "type": "block",
+            "description": "Contained 16:9 image slider with the next slide peeking past the edge, arrows half outside the edges and dots below.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "carousel"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-12",
+            "type": "block",
+            "description": "Centred single-image slider with round arrows outside the image on both sides and dots below.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "carousel"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-13",
+            "type": "block",
+            "description": "Slider with two square images per view and the next one peeking, arrows on the edges and dots below.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "carousel"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-14",
+            "type": "block",
+            "description": "Slider with four small square images per view, arrows on the edges and dots below.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "carousel"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-15",
+            "type": "block",
+            "description": "Split slider: heading and description on one side, large square slides running off the edge, arrows and dots below.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "carousel"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-16",
+            "type": "block",
+            "description": "Split slider: heading and description on one side, two square slides per view running off the edge, arrows and dots below.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "carousel"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "gallery-17",
+            "type": "block",
+            "description": "Split slider: heading and description on one side, three small square slides per view running off the edge, arrows and dots below.",
+            "category": "Gallery",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "carousel"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
             "name": "navbar-01",
             "type": "block",
             "description": "Classic top navbar with centered links, a dropdown, and dual call-to-action buttons. Collapses into a slide-in sheet on mobile.",

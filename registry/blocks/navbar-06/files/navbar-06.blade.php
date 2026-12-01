@@ -4,7 +4,7 @@
     An action is ['label' =>, 'href' =>, 'variant' =>]; give it an href and it
     renders as a link, leave href out and it stays a plain button. Variants are
     default, outline, secondary, ghost, link and destructive.
-    Pass :menu-label="null" to drop the dropdown entirely.
+    Pass :menu-label="false" to drop the dropdown entirely.
 
     <x-ui.blocks.navbar-06
         brand="Acme"

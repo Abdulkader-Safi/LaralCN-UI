@@ -1,0 +1,21 @@
+{
+  "name": "gallery-06",
+  "type": "block",
+  "description": "Image gallery with a centred heading and description above eight square images in a 4x2 grid, two columns on mobile.",
+  "category": "Gallery",
+  "dependencies": {
+    "components": [
+      "aspect-ratio"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/gallery-06.blade.php",
+      "source": "files/gallery-06.blade.php"
+    }
+  ]
+}

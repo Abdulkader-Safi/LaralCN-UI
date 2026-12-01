@@ -1,0 +1,19 @@
+{
+  "name": "gallery-08",
+  "type": "block",
+  "description": "Image gallery with a centred heading and description, one large image on the start side and a 2x2 grid of squares beside it.",
+  "category": "Gallery",
+  "dependencies": {
+    "components": [],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/gallery-08.blade.php",
+      "source": "files/gallery-08.blade.php"
+    }
+  ]
+}

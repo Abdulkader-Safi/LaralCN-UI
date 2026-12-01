@@ -13,7 +13,7 @@
     { "path": "carousel/item.blade.php", "source": "files/item.blade.php" }
   ],
   "tailwind": {
-    "cssVars": ["--background", "--accent", "--input", "--ring"],
-    "notes": "CSS scroll-snap does the scrolling; the inline <script> only drives the two arrow buttons, and no JS dependencies. Items are basis-full by default, override with class for a multi-up layout."
+    "cssVars": ["--background", "--accent", "--input", "--ring", "--foreground", "--muted-foreground"],
+    "notes": "CSS scroll-snap does the scrolling; the inline <script> only drives the arrows and the optional dots, and no JS dependencies. Items are basis-full by default, override with class for a multi-up layout. Set :arrows=\"false\" to hide the built-in arrows and put your own buttons with data-ui-carousel-prev / data-ui-carousel-next in the controls slot, which renders after the track. Add an empty element with data-ui-carousel-dots there for one dot per slide; the current dot gets aria-current and data-active. The track prop adds classes to the scrolling track (gap, padding, scroll-padding)."
   }
 }

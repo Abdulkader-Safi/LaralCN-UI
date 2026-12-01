@@ -1,0 +1,17 @@
+{
+  "name": "gallery-11",
+  "type": "block",
+  "description": "Contained 16:9 image slider with the next slide peeking past the edge, arrows half outside the edges and dots below.",
+  "category": "Gallery",
+  "dependencies": {
+    "components": ["button", "carousel"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/gallery-11.blade.php",
+      "source": "files/gallery-11.blade.php"
+    }
+  ]
+}

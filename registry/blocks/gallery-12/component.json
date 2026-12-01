@@ -1,0 +1,17 @@
+{
+  "name": "gallery-12",
+  "type": "block",
+  "description": "Centred single-image slider with round arrows outside the image on both sides and dots below.",
+  "category": "Gallery",
+  "dependencies": {
+    "components": ["button", "carousel"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/gallery-12.blade.php",
+      "source": "files/gallery-12.blade.php"
+    }
+  ]
+}

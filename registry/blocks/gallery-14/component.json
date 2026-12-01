@@ -1,0 +1,17 @@
+{
+  "name": "gallery-14",
+  "type": "block",
+  "description": "Slider with four small square images per view, arrows on the edges and dots below.",
+  "category": "Gallery",
+  "dependencies": {
+    "components": ["button", "carousel"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/gallery-14.blade.php",
+      "source": "files/gallery-14.blade.php"
+    }
+  ]
+}

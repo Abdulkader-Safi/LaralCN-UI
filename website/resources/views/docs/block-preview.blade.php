@@ -9,6 +9,7 @@
     <meta name="description"
         content="{{ $title }} block built from LaralCN-UI components.">
     @include('partials.og', ['ogTitle' => $title . ', LaralCN-UI Blocks', 'ogDescription' => $title . ' block built from LaralCN-UI components.'])
+    @include('partials.icons')
     @include('partials.prefs')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

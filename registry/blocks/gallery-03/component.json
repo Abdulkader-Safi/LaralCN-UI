@@ -1,0 +1,21 @@
+{
+  "name": "gallery-03",
+  "type": "block",
+  "description": "Image gallery with a centred heading and description above three square images in a row, one column on mobile.",
+  "category": "Gallery",
+  "dependencies": {
+    "components": [
+      "aspect-ratio"
+    ],
+    "js": [],
+    "composer": [
+      "gehrisandro/tailwind-merge-laravel"
+    ]
+  },
+  "files": [
+    {
+      "path": "blocks/gallery-03.blade.php",
+      "source": "files/gallery-03.blade.php"
+    }
+  ]
+}
