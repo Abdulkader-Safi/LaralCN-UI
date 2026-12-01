@@ -1,0 +1,25 @@
+{
+    "name": "contact-07",
+    "type": "block",
+    "description": "Two columns: heading and a short contact form, with a tall image beside it.",
+    "category": "Contact",
+    "dependencies": {
+        "components": [
+            "button",
+            "checkbox",
+            "input",
+            "label",
+            "textarea"
+        ],
+        "js": [],
+        "composer": [
+            "gehrisandro/tailwind-merge-laravel"
+        ]
+    },
+    "files": [
+        {
+            "path": "blocks/contact-07.blade.php",
+            "source": "files/contact-07.blade.php"
+        }
+    ]
+}

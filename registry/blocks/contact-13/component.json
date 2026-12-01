@@ -1,0 +1,17 @@
+{
+  "name": "contact-13",
+  "type": "block",
+  "description": "Three centred columns for email, phone and office, each with a large icon, short text and a link.",
+  "category": "Contact",
+  "dependencies": {
+    "components": [],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/contact-13.blade.php",
+      "source": "files/contact-13.blade.php"
+    }
+  ]
+}

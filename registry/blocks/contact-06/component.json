@@ -1,0 +1,27 @@
+{
+    "name": "contact-06",
+    "type": "block",
+    "description": "Two columns: heading with email, phone and address links on one side, a long form with select and radios on the other.",
+    "category": "Contact",
+    "dependencies": {
+        "components": [
+            "button",
+            "checkbox",
+            "input",
+            "label",
+            "radio",
+            "select",
+            "textarea"
+        ],
+        "js": [],
+        "composer": [
+            "gehrisandro/tailwind-merge-laravel"
+        ]
+    },
+    "files": [
+        {
+            "path": "blocks/contact-06.blade.php",
+            "source": "files/contact-06.blade.php"
+        }
+    ]
+}

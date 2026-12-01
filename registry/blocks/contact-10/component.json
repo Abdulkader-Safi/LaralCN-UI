@@ -1,0 +1,17 @@
+{
+  "name": "contact-10",
+  "type": "block",
+  "description": "Contact form with name, email, phone, topic select, radio group, message and terms checkbox, beside email, phone and office details.",
+  "category": "Contact",
+  "dependencies": {
+    "components": ["button", "checkbox", "input", "label", "radio", "select", "textarea"],
+    "js": [],
+    "composer": ["gehrisandro/tailwind-merge-laravel"]
+  },
+  "files": [
+    {
+      "path": "blocks/contact-10.blade.php",
+      "source": "files/contact-10.blade.php"
+    }
+  ]
+}

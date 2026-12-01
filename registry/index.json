@@ -541,6 +541,318 @@
     ],
     "blocks": [
         {
+            "name": "contact-01",
+            "type": "block",
+            "description": "Centred contact form: tagline, heading and intro above name, email and message fields, a terms checkbox and a submit button.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "checkbox",
+                    "input",
+                    "label",
+                    "textarea"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-02",
+            "type": "block",
+            "description": "Centred long contact form: name, email and phone fields, a topic select, a radio group, a message and a terms checkbox.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "checkbox",
+                    "input",
+                    "label",
+                    "radio",
+                    "select",
+                    "textarea"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-03",
+            "type": "block",
+            "description": "Start-aligned contact form: heading and intro over name, email and message fields, a terms checkbox and a submit button.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "checkbox",
+                    "input",
+                    "label",
+                    "textarea"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-04",
+            "type": "block",
+            "description": "Start-aligned long contact form: name, email and phone fields, a topic select, a radio group, a message and a terms checkbox.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "checkbox",
+                    "input",
+                    "label",
+                    "radio",
+                    "select",
+                    "textarea"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-05",
+            "type": "block",
+            "description": "Two columns: heading with email, phone and address links on one side, a short contact form on the other.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "checkbox",
+                    "input",
+                    "label",
+                    "textarea"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-06",
+            "type": "block",
+            "description": "Two columns: heading with email, phone and address links on one side, a long form with select and radios on the other.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "checkbox",
+                    "input",
+                    "label",
+                    "radio",
+                    "select",
+                    "textarea"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-07",
+            "type": "block",
+            "description": "Two columns: heading and a short contact form, with a tall image beside it.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "checkbox",
+                    "input",
+                    "label",
+                    "textarea"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-08",
+            "type": "block",
+            "description": "Two columns: heading and a short contact form, with a map placeholder or an optional embedded map beside it.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "checkbox",
+                    "input",
+                    "label",
+                    "textarea"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-09",
+            "type": "block",
+            "description": "Two columns: a tall image first, then the heading and a short contact form.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "checkbox",
+                    "input",
+                    "label",
+                    "textarea"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-10",
+            "type": "block",
+            "description": "Contact form with name, email, phone, topic select, radio group, message and terms checkbox, beside email, phone and office details.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button",
+                    "checkbox",
+                    "input",
+                    "label",
+                    "radio",
+                    "select",
+                    "textarea"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-11",
+            "type": "block",
+            "description": "Email, phone and office details stacked beside a large map, with an optional map embed and a directions link.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-12",
+            "type": "block",
+            "description": "Heading and intro beside a compact email, phone and office list, with a full-width map underneath.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-13",
+            "type": "block",
+            "description": "Three centred columns for email, phone and office, each with a large icon, short text and a link.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-14",
+            "type": "block",
+            "description": "Three left-aligned columns for email, phone and office, each with a large icon, short text and a link.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-15",
+            "type": "block",
+            "description": "Centred locations section: two office cards, each with a photo, city, address and a directions link.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-16",
+            "type": "block",
+            "description": "Centred locations section: two office cards, each with a map, city, address and a directions link.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "button"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-17",
+            "type": "block",
+            "description": "Locations list beside a photo: pick an office from the list and its photo shows next to it. CSS only, no script.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "radio"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
+            "name": "contact-18",
+            "type": "block",
+            "description": "Locations list beside a map: pick an office from the list and its map shows next to it. CSS only, no script.",
+            "category": "Contact",
+            "dependencies": {
+                "components": [
+                    "radio"
+                ],
+                "js": [],
+                "composer": [
+                    "gehrisandro/tailwind-merge-laravel"
+                ]
+            }
+        },
+        {
             "name": "footer-01",
             "type": "block",
             "description": "Newsletter footer: signup form beside two link columns and a social 'Follow Us' list, with a legal bar underneath.",
