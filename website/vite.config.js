@@ -11,9 +11,12 @@ export default defineConfig({
             fonts: [
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
+                    subsets: ['latin', 'latin-ext'],
                 }),
+                // Without `subsets` the plugin ships Latin only, no Arabic.
                 bunny('IBM Plex Sans Arabic', {
                     weights: [400, 500, 600],
+                    subsets: ['arabic', 'latin', 'latin-ext'],
                 }),
             ],
         }),
