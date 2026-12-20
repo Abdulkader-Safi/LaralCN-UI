@@ -1,5 +1,11 @@
 # LaralCN-UI
 
+[![Plumb score](https://plumbphp.dev/badges/safi/laralcn-ui/composite.svg)](https://plumbphp.dev/packages/safi/laralcn-ui)
+[![Plumb security score](https://plumbphp.dev/badges/safi/laralcn-ui/security.svg)](https://plumbphp.dev/packages/safi/laralcn-ui)
+[![Plumb maintenance score](https://plumbphp.dev/badges/safi/laralcn-ui/maintenance.svg)](https://plumbphp.dev/packages/safi/laralcn-ui)
+[![Plumb ecosystem score](https://plumbphp.dev/badges/safi/laralcn-ui/ecosystem.svg)](https://plumbphp.dev/packages/safi/laralcn-ui)
+[![Scanned by Plumb](https://plumbphp.dev/badges/safi/laralcn-ui/scanned.svg)](https://plumbphp.dev/packages/safi/laralcn-ui)
+
 A shadcn/ui-style **copy-and-own** component system for Laravel & Blade.
 
 LaralCN-UI is **not** a component library. You do not depend on a runtime package for the components. You pull individual components into your own project as plain `.blade.php` files that you fully own and can edit.
