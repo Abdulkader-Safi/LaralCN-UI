@@ -9,7 +9,7 @@ LaralCN-UI is a shadcn-style **copy-and-own** Blade component system. There is n
 ## Monorepo layout (read this first, it is non-obvious)
 
 - **Root `composer.json` is the published package** (`safi/laralcn-ui`, submitted to Packagist). It autoloads `Safi\LaralcnUi\` from `packages/blade-ui/src/` and registers `LaralcnUiServiceProvider`.
-- **`packages/blade-ui/composer.json` is a local-only path-repo shim** with the same package name. It exists _solely_ so the in-repo `website/` can consume the package via a Composer path repository (Composer refuses to install a path package into a directory nested inside that package's own source). Keep its `require` block **and its `version`** in sync with the root `composer.json`.
+- **`packages/blade-ui/composer.json` is a local-only path-repo shim** with the same package name. It exists _solely_ so the in-repo `website/` can consume the package via a Composer path repository (Composer refuses to install a path package into a directory nested inside that package's own source). Keep its `require` block in sync with the root `composer.json`, and its `version` on the latest release (the website's constraint needs one).
 - **`registry/` is the single source of truth.** One dir per entry, components and blocks alike:
   - `registry/components/<name>/component.json` + `files/*.blade.php`. Single-file components ship `files/<name>.blade.php`; multi-file ones (`sidebar`, `breadcrumb`, `carousel`, …) ship a Blade namespace and install to `components/ui/<name>/`.
   - `registry/blocks/<name>/` has the identical shape. Blocks are ready-made layouts that depend on components; `registry/build.php` reads both directories.
@@ -69,4 +69,5 @@ After changing any `component.json`, run `php registry/build.php` or the registr
 ## Shipping
 
 - **Built assets are committed.** `website/public/build/` is deliberately not gitignored: the VPS Node is too old for Vite and `deploy.sh` never builds. After touching any website view, CSS, or JS, run `npm run build` and commit the output, or production silently keeps serving the old bundle. See `DEPLOYMENT.md`.
-- **A release bumps `version` in two files:** root `composer.json` and `packages/blade-ui/composer.json`. Then refresh `website/composer.lock`, tag `vX.Y.Z`, and publish with `gh release create`. Packagist tracks the root manifest.
+- **A release bumps `version` in `packages/blade-ui/composer.json` only.** Then refresh `website/composer.lock`, push, and run `gh release create vX.Y.Z --target main`, which creates the tag and the immutable release together. Never push the tag on its own.
+- **The root `composer.json` must not have a `version` field.** Packagist takes the version from the tag. With the field set it published `0.7.1` for the tag `v0.7.1`, so Plumb looked for a release named `0.7.1` and reported that none existed.

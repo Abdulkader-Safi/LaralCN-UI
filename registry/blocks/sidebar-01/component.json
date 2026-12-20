@@ -10,9 +10,7 @@
       "collapsible",
       "dropdown-menu",
       "avatar",
-      "separator",
-      "button",
-      "skeleton"
+      "separator"
     ],
     "js": [],
     "composer": ["gehrisandro/tailwind-merge-laravel"]

@@ -172,6 +172,56 @@ it("renders a navbar action as a link when the action has an href", function () 
     expect($html)->toContain('<a href="/demo"')->toContain("Book a demo");
 });
 
+it("fills sidebar-01 from props and leaves no demo content behind", function () {
+    $level = ob_get_level();
+    $html = Blade::render(
+        <<<'BLADE'
+        <x-ui.blocks.sidebar-01
+            workspace-name="My Company"
+            :workspace-plan="false"
+            :workspaces="[['label' => 'Side project', 'href' => '/teams/2']]"
+            :nav-groups="[['label' => 'Shop', 'items' => [
+                ['label' => 'Orders', 'href' => '/orders', 'icon' => 'cart', 'active' => true, 'badge' => 0],
+                ['label' => 'Reports', 'children' => [['label' => 'Sales', 'href' => '/sales', 'active' => true]]],
+            ]]]"
+            :user="['name' => 'Rana Khoury', 'email' => 'rana@example.com']"
+            :user-links="[['label' => 'Log out', 'href' => '/logout', 'method' => 'post']]"
+            :breadcrumbs="[['label' => 'Home', 'href' => '/home'], 'Orders']"
+        ><p>Page body</p></x-ui.blocks.sidebar-01>
+        BLADE
+        ,
+    );
+    while (ob_get_level() > $level) {
+        ob_end_clean();
+    }
+
+    expect($html)
+        ->toContain("My Company", 'href="/teams/2"', 'href="/orders"', 'aria-current="page"')
+        ->toContain("RK", 'action="/logout"', 'name="_token"', 'href="/home"', "Page body")
+        // A group with an active child starts open, and a badge of 0 still shows.
+        ->toMatch('/data-ui-collapsible data-state="open"/')
+        ->toMatch('/data-sidebar="menu-badge"[^>]*>\\s*0\\s*</');
+
+    foreach (["Acme", "Enterprise", "Lifecycle", "shadcn", "m@example.com", "Data Fetching", "data-ui-theme-toggle"] as $demo) {
+        expect($html)->not->toContain($demo);
+    }
+});
+
+it("drops the sidebar-01 switcher and footer when asked", function () {
+    $level = ob_get_level();
+    $html = Blade::render(
+        '<x-ui.blocks.sidebar-01 :workspaces="[]" workspace-href="/app" :user="false" :breadcrumbs="[]" />',
+    );
+    while (ob_get_level() > $level) {
+        ob_end_clean();
+    }
+
+    expect($html)
+        ->toContain('href="/app"')
+        ->not->toContain("data-ui-dropdown-trigger aria-expanded")
+        ->not->toContain("m@example.com");
+});
+
 it("renders every registered block end-to-end", function (string $name) {
     $html = Blade::render("<x-ui.blocks.{$name} />");
 

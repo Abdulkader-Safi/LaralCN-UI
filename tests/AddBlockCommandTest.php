@@ -28,7 +28,7 @@ it("recursively installs every component the block depends on", function () {
     $this->artisan("ui:add-block", ["block" => ["sidebar-01"]])
         ->assertSuccessful();
 
-    // The block declares 8 component deps, several of which are multi-file
+    // The block declares 6 component deps, several of which are multi-file
     // (sidebar, breadcrumb, dropdown-menu). Spot-check a representative file
     // from each top-level dep.
     foreach (
@@ -39,8 +39,6 @@ it("recursively installs every component the block depends on", function () {
             "components/dropdown-menu.blade.php",
             "components/avatar.blade.php",
             "components/separator.blade.php",
-            "components/button.blade.php",
-            "components/skeleton.blade.php",
         ]
         as $relative
     ) {
