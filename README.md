@@ -30,13 +30,29 @@ Every component has a docs page with a live preview and one-click copyable sourc
 
 ## Blocks
 
-Blocks are ready-made, multi-component layouts you copy and own. The site's **Blocks** page (`/blocks`) shows each block with a live preview, the `ui:add` command for the components it composes, and its full source. The first block is **`sidebar-01`** — a collapsible application shell (icon mode, mobile off-canvas, workspace switcher, nav-user) built from `sidebar`, `breadcrumb`, `collapsible`, `dropdown-menu`, `avatar`, `separator`, `button`, and `skeleton`.
+Blocks are ready-made, multi-component layouts you copy and own. One command installs a block and every component it uses:
 
 ```bash
-php artisan ui:add sidebar breadcrumb collapsible dropdown-menu avatar separator button skeleton
+php artisan ui:add-block sidebar-01
 ```
 
-Then paste the block's `<x-ui.sidebar.provider>` composition into your layout. (An installable `ui:add sidebar-01` one-shot is planned — see `component-plan.md`.)
+All of a block's content is props, so you can fill it from config or a controller without editing the file:
+
+```blade
+<x-ui.blocks.sidebar-01
+    workspace-name="My Company"
+    :nav-groups="[
+        ['label' => 'Platform', 'items' => [
+            ['label' => 'Dashboard', 'href' => route('dashboard'), 'icon' => 'dashboard', 'active' => true],
+        ]],
+    ]"
+    :user="['name' => auth()->user()->name, 'email' => auth()->user()->email]"
+>
+    {{ $slot }}
+</x-ui.blocks.sidebar-01>
+```
+
+The site's [Blocks page](https://laralcn-ui.abdulkadersafi.com/blocks) shows each one with a live preview, its props and its full source.
 
 ## Requirements
 

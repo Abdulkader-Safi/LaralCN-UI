@@ -34,7 +34,8 @@
 
 {{-- The button and tooltip stay SIBLINGS (no wrapper) so menu-badge/menu-action
      keep their `peer/menu-button` relationship. The tooltip is pure CSS: shown
-     only when the sidebar is collapsed to icons and the button is hovered. --}}
+     only when the sidebar is collapsed to icons and the button is hovered. It
+     opens toward the page, so it reads data-side off the sidebar. --}}
 <{{ $tag }} data-sidebar="menu-button" data-size="{{ $size }}"
     data-active="{{ $isActive ? 'true' : 'false' }}"
     @if ($href) href="{{ $href }}" @else type="button" @endif
@@ -43,7 +44,7 @@
 </{{ $tag }}>
 @if ($tooltip)
     <span role="tooltip"
-        class="pointer-events-none absolute start-full top-1/2 z-50 ms-2 hidden w-fit -translate-y-1/2 whitespace-nowrap rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground group-data-[collapsible=icon]:peer-hover/menu-button:block">
+        class="pointer-events-none absolute start-full top-1/2 z-50 ms-2 hidden group-data-[side=end]:start-auto group-data-[side=end]:end-full group-data-[side=end]:ms-0 group-data-[side=end]:me-2 group-data-[side=left]:rtl:start-auto group-data-[side=left]:rtl:end-full group-data-[side=left]:rtl:ms-0 group-data-[side=left]:rtl:me-2 group-data-[side=right]:ltr:start-auto group-data-[side=right]:ltr:end-full group-data-[side=right]:ltr:ms-0 group-data-[side=right]:ltr:me-2 w-fit -translate-y-1/2 whitespace-nowrap rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground group-data-[collapsible=icon]:peer-hover/menu-button:block">
         {{ $tooltip }}
     </span>
 @endif
