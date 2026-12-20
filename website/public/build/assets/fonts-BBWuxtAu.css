@@ -163,24 +163,6 @@
 @font-face {
   font-family: "IBM Plex Sans Arabic";
   font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/build/assets/ibm-plex-sans-arabic-400-normal-KAuemXZb.woff2") format("woff2");
-  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/build/assets/ibm-plex-sans-arabic-400-normal-BnfWueTs.woff") format("woff");
-  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  font-style: normal;
   font-weight: 500;
   font-display: swap;
   src: url("/build/assets/ibm-plex-sans-arabic-500-normal-Cd6jVIg7.woff2") format("woff2");
@@ -230,24 +212,6 @@
   font-display: swap;
   src: url("/build/assets/ibm-plex-sans-arabic-500-normal-eJxPnL1P.woff") format("woff");
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/build/assets/ibm-plex-sans-arabic-500-normal-OtpNIXEE.woff2") format("woff2");
-  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/build/assets/ibm-plex-sans-arabic-500-normal-B_79k98k.woff") format("woff");
-  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
 }
 
 @font-face {
@@ -304,27 +268,9 @@
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/build/assets/ibm-plex-sans-arabic-600-normal-ABNWglN6.woff2") format("woff2");
-  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/build/assets/ibm-plex-sans-arabic-600-normal-CFFPHiVs.woff") format("woff");
-  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
-}
-
 :root {
-  --font-instrument-sans: "Instrument Sans", "Instrument Sans fallback";
-  --font-ibm-plex-sans-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic fallback";
+  --font-instrument-sans: "Instrument Sans";
+  --font-ibm-plex-sans-arabic: "IBM Plex Sans Arabic";
 }
 
 .font-instrument-sans {
