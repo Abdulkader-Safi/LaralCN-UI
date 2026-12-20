@@ -7,13 +7,13 @@
         "dev": "vite"
     },
     "devDependencies": {
-        "@tailwindcss/vite": "^4.0.0",
-        "concurrently": "^9.0.1",
-        "laravel-vite-plugin": "^3.1",
+        "@tailwindcss/vite": "^4.3.5",
+        "concurrently": "^10.1.0",
+        "laravel-vite-plugin": "^3.2",
         "tailwindcss": "^4.0.0",
-        "vite": "^8.0.0"
+        "vite": "^8.4.2"
     },
     "dependencies": {
-        "shiki": "^4.4.1"
+        "shiki": "^4.6.1"
     }
 }
