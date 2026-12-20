@@ -11,10 +11,12 @@
     "ui"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/Abdulkader-Safi/LaralCN-UI",
+  "homepage": "https://laralcn-ui.abdulkadersafi.com",
   "support": {
     "issues": "https://github.com/Abdulkader-Safi/LaralCN-UI/issues",
-    "source": "https://github.com/Abdulkader-Safi/LaralCN-UI"
+    "source": "https://github.com/Abdulkader-Safi/LaralCN-UI",
+    "docs": "https://laralcn-ui.abdulkadersafi.com",
+    "security": "https://github.com/Abdulkader-Safi/LaralCN-UI/security/policy"
   },
   "authors": [
     {
