@@ -32,8 +32,8 @@
   },
   "require-dev": {
     "gehrisandro/tailwind-merge-laravel": "^1.2",
-    "orchestra/testbench": "^9.0 || ^10.0",
-    "pestphp/pest": "^3.0"
+    "orchestra/testbench": "^11.4.0",
+    "pestphp/pest": "^5.4"
   },
   "autoload": {
     "psr-4": {
